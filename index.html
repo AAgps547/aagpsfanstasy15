@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GPS Fantasy 2026</title>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+<meta name="apple-mobile-web-app-title" content="GPS Fantasy"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#111111"/>
+<meta name="description" content="2026 AAGPS Rugby Fantasy Competition"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23111'/%3E%3Crect x='5' y='38' width='90' height='24' rx='12' fill='%2300e054'/%3E%3Cellipse cx='50' cy='50' rx='18' ry='11' fill='%23111'/%3E%3Ctext x='50' y='55' font-family='Arial Black' font-size='11' fill='%2300e054' text-anchor='middle'%3EGPS%3C/text%3E%3C/svg%3E"/>
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22GPS%20Fantasy%202026%22%2C%22short_name%22%3A%22GPS%20Fantasy%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23111111%22%2C%22theme_color%22%3A%22%23111111%22%2C%22orientation%22%3A%22portrait%22%7D"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700;900&family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --G:#00e054;
+  --GD:#00b840;
+  --GDD:#009930;
+  --BK:#111111;
+  --NAV:#1c1c1c;
+  --TICK:#252525;
+  --BG:#f2f2f2;
+  --WH:#ffffff;
+  --BD:#e0e0e0;
+  --TX:#222222;
+  --MU:#888888;
+  --RED:#d32f2f;
+  --GOLD:#f9a825;
+  --BLUE:#1565c0;
+  --FD:#1a6b28;
+  --FM:#1e7d2f;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Roboto',sans-serif;background:var(--BG);color:var(--TX);display:flex;flex-direction:column;font-size:13px}
+button{cursor:pointer;font-family:inherit}
+input,select{font-family:inherit}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:#ccc;border-radius:2px}
+
+/* ══ HEADER ══ */
+#hdr{background:var(--BK);height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;flex-shrink:0;z-index:400}
+.logo{display:flex;align-items:center;gap:0;line-height:1}
+.logo-gps{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:13px;color:var(--BK);background:var(--G);padding:2px 6px;border-radius:2px;letter-spacing:1px;margin-right:5px}
+.logo-fantasy{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:22px;color:var(--G);letter-spacing:-.5px;text-transform:uppercase}
+.hdr-r{display:flex;align-items:center;gap:10px}
+.hdr-user{display:flex;align-items:center;gap:6px;cursor:pointer;color:rgba(255,255,255,.75);font-size:12px}
+.hdr-av{width:24px;height:24px;border-radius:50%;background:var(--G);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#000;font-family:'Roboto Condensed',sans-serif}
+.hdr-adm{background:var(--G);color:#000;border:none;font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:11px;padding:4px 10px;border-radius:2px;letter-spacing:.5px;display:none}
+.hdr-partner{color:rgba(255,255,255,.28);font-size:9px;letter-spacing:.5px;display:flex;align-items:center;gap:5px}
+.hdr-partner span{color:rgba(255,255,255,.55);font-weight:700}
+
+/* ══ TICKER ══ */
+#ticker{background:var(--TICK);height:30px;display:flex;align-items:center;overflow:hidden;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.05)}
+.ticker-track{display:flex;white-space:nowrap;animation:ticker-scroll 38s linear infinite}
+@keyframes ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ti{display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-right:1px solid rgba(255,255,255,.07);height:30px}
+.ti-pair{display:flex;flex-direction:column;align-items:center}
+.ti-score{font-weight:700;color:#fff;font-size:13px;line-height:1.1}
+.ti-name{font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.3px;line-height:1}
+.ti-v{font-size:9px;color:rgba(255,255,255,.2);align-self:center}
+.ti-tag{font-size:8px;color:rgba(255,255,255,.22);text-transform:uppercase;letter-spacing:.8px;margin-left:4px}
+
+/* ══ SUB NAV ══ */
+#snav{background:var(--NAV);height:38px;display:flex;align-items:center;padding:0 12px;flex-shrink:0;border-bottom:1px solid #333}
+.snav-ham{color:rgba(255,255,255,.45);font-size:17px;margin-right:10px;cursor:pointer;line-height:1}
+.snl{display:flex;align-items:center;padding:0 14px;height:38px;font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:13px;color:rgba(255,255,255,.5);cursor:pointer;border-bottom:3px solid transparent;transition:color .15s;white-space:nowrap;letter-spacing:.2px}
+.snl:hover{color:rgba(255,255,255,.85)}
+.snl.on{color:#fff;border-bottom-color:var(--G)}
+
+/* ══ STATS BAR ══ */
+#sbar{background:var(--WH);border-bottom:1px solid var(--BD);height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;flex-shrink:0}
+.sbar-stats{display:flex;height:100%}
+.sstat{display:flex;flex-direction:column;justify-content:center;padding:0 14px;border-right:1px solid var(--BD);min-width:78px}
+.sstat:first-child{padding-left:0}
+.sstat-lbl{font-size:9px;color:var(--MU);text-transform:uppercase;letter-spacing:.4px;font-weight:500;margin-bottom:1px}
+.sstat-val{font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--TX);line-height:1}
+.sstat-sub{font-size:9px;color:var(--MU);margin-top:1px}
+.sbar-right{display:flex;align-items:center;gap:8px}
+.save-btn{background:var(--GD);color:#fff;border:none;font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:14px;padding:8px 24px;border-radius:2px;letter-spacing:.5px;transition:background .15s}
+.save-btn:hover{background:var(--GDD)}
+
+/* ══ ROUND TABS ══ */
+#rtabs{background:var(--WH);border-bottom:1px solid var(--BD);display:flex;padding:0 60px;flex-shrink:0;overflow-x:auto}
+.rt{padding:7px 14px;font-size:12px;font-weight:500;color:var(--MU);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:all .15s;white-space:nowrap}
+.rt:hover{color:var(--TX)}
+.rt.on{color:var(--GD);border-bottom-color:var(--GD);font-weight:700}
+
+/* ══ MAIN 3-COL ══ */
+#main{flex:1;display:flex;overflow:hidden;min-height:0}
+
+/* ══ LEFT SIDEBAR — Reserves Bench ══ */
+#lsb{width:290px;flex-shrink:0;background:var(--WH);border-right:1px solid var(--BD);display:flex;flex-direction:column;overflow:hidden}
+.sb-hdr{background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:9px 12px;flex-shrink:0}
+.sb-hdr-t{font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.sb-hdr button{background:none;border:none;color:rgba(255,255,255,.5);font-size:15px;line-height:1}
+.sb-cols{display:grid;grid-template-columns:16px 32px 1fr auto 18px;gap:3px;padding:5px 10px;background:#f5f5f5;border-bottom:1px solid var(--BD);flex-shrink:0}
+.sc-lbl{font-size:9px;font-weight:700;color:var(--MU);text-transform:uppercase;letter-spacing:.4px}
+.bench-list{flex:1;overflow-y:auto}
+.bp-item{display:grid;grid-template-columns:16px 32px 1fr auto 18px;gap:3px;align-items:center;padding:7px 10px;border-bottom:1px solid #f5f5f5;transition:background .1s;cursor:pointer}
+.bp-item:hover{background:#f5fff7}
+.bp-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.bp-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;font-family:'Roboto Condensed',sans-serif;flex-shrink:0}
+.bp-info{min-width:0}
+.bp-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-meta{font-size:10px;color:var(--MU)}
+.bp-price{font-size:11px;font-weight:600;white-space:nowrap}
+.bp-rm{background:none;border:none;color:#ccc;font-size:12px;padding:1px 2px}
+.bp-rm:hover{color:var(--RED)}
+
+/* ══ CENTRE ══ */
+#centre{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;padding:10px 6px 24px;background:var(--BG)}
+.tnbar{width:100%;max-width:510px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:0 2px}
+.tnbar-name{font-size:13px;font-weight:700}
+.tnbar-r{display:flex;align-items:center;gap:6px}
+.tnbar-count{font-size:11px;color:var(--MU);background:var(--WH);border:1px solid var(--BD);padding:2px 8px;border-radius:2px}
+.price-sort{background:var(--WH);border:1px solid var(--BD);font-size:11px;color:var(--MU);padding:3px 7px;border-radius:2px;min-width:78px}
+
+/* ══ RUGBY FIELD ══ */
+#field{
+  width:100%;max-width:510px;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 34px),
+    repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 1px,transparent 1px,transparent 50px),
+    linear-gradient(180deg,#1a6b28 0%,#1e7d2f 18%,#1a6b28 36%,#1e7d2f 54%,#1a6b28 72%,#1e7d2f 90%,#1a6b28 100%);
+  border-radius:4px;padding:12px 8px 10px;
+  box-shadow:0 3px 14px rgba(0,0,0,.28);
+  display:flex;flex-direction:column;gap:3px;
+  position:relative;
+}
+#field::before{content:'';position:absolute;inset:7px;border:1px solid rgba(255,255,255,.13);border-radius:2px;pointer-events:none;z-index:0}
+.prow-wrap{position:relative;padding-top:12px;margin-bottom:1px}
+.prow-lbl{position:absolute;top:1px;left:3px;font-size:7px;font-weight:700;letter-spacing:1.2px;color:rgba(255,255,255,.25);text-transform:uppercase}
+.prow{display:flex;justify-content:center;align-items:flex-start;gap:4px;position:relative;z-index:1}
+.fslot{display:flex;flex-direction:column;align-items:center;gap:2px;width:70px;cursor:pointer}
+.fslot:hover .fcard{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.35)}
+.fcard{width:66px;background:rgba(255,255,255,.97);border-radius:4px;padding:5px 3px;text-align:center;border:1.5px solid rgba(255,255,255,.45);transition:all .14s;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.22);min-height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fcard.empty{background:rgba(255,255,255,.07);border-style:dashed;border-color:rgba(255,255,255,.18)}
+.fcard.empty:hover{background:rgba(255,255,255,.15)}
+.fcard.bsc{border-color:var(--GOLD)!important;border-width:2px}
+.fj{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff;margin-bottom:2px;font-family:'Roboto Condensed',sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.28);flex-shrink:0}
+.fname{font-size:9px;font-weight:700;color:#111;line-height:1.2;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fprice{font-size:8px;color:var(--BLUE);font-weight:600;margin-top:1px}
+.fpts{font-size:8px;font-weight:700;color:#1a6b28;margin-top:1px}
+.fpos{font-size:7px;font-weight:700;color:rgba(255,255,255,.42);text-transform:uppercase;letter-spacing:.7px;text-align:center;margin-top:2px}
+.fempty-plus{font-size:17px;color:rgba(255,255,255,.28);line-height:1}
+.fempty-lbl{font-size:7px;color:rgba(255,255,255,.32);margin-top:1px;text-transform:uppercase;letter-spacing:.5px}
+.frm{position:absolute;top:2px;right:2px;background:rgba(211,47,47,.85);color:#fff;border:none;width:12px;height:12px;border-radius:50%;font-size:8px;display:none;align-items:center;justify-content:center;font-weight:700;line-height:1}
+.fcard:hover .frm{display:flex}
+.bdiv{display:flex;align-items:center;gap:7px;padding:2px 0;margin:1px 0}
+.bdiv-line{flex:1;height:1px;background:rgba(255,255,255,.13)}
+.bdiv-txt{font-size:7px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.32);text-transform:uppercase;white-space:nowrap}
+
+/* ══ CENTRE VIEWS ══ */
+.vp{display:none;width:100%;padding:16px;flex:1;overflow-y:auto}
+.vp.on{display:block}
+.vp-h{font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--TX);margin-bottom:12px}
+
+/* Leaderboard */
+.lb-tbl-wrap{max-width:720px;background:var(--WH);border-radius:4px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.09)}
+.lb-tbl{width:100%;border-collapse:collapse}
+.lb-tbl thead tr{background:#1a1a1a}
+.lb-tbl th{color:rgba(255,255,255,.55);padding:9px 12px;font-size:9px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;text-align:left}
+.lb-tbl td{padding:9px 12px;border-bottom:1px solid #f5f5f5;font-size:12px}
+.lb-tbl tr:hover td{background:#f7fff8}
+.lb-you td{background:#f0fff4!important}
+.rk{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:15px}
+.rk1{color:var(--GOLD)}.rk2{color:#aaa}.rk3{color:#cd7f32}
+.you-badge{font-size:9px;background:#e8f5e9;color:#2e7d32;padding:2px 5px;border-radius:2px;font-weight:700;margin-left:5px}
+
+/* Scoring */
+.sc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px}
+.sc-crd{background:var(--WH);border-radius:4px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.09)}
+.sc-hdr{background:#1a6b28;color:#fff;padding:9px 13px;font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.sc-row{display:flex;justify-content:space-between;align-items:center;padding:7px 13px;border-bottom:1px solid #f8f8f8}
+.sc-row:last-child{border-bottom:none}
+.sc-p{font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:13px;color:var(--GD)}
+
+/* Trades */
+.tr-card{background:var(--WH);border-radius:4px;border:1px solid var(--BD);padding:14px;margin-bottom:14px;max-width:560px}
+.tr-dots{display:flex;gap:5px;margin-top:8px}
+.trd{height:9px;flex:1;border-radius:2px}
+.trd.used{background:var(--RED)}
+.trd.avail{background:#00c853}
+
+/* ══ RIGHT SIDEBAR — Player Pool ══ */
+#rsb{width:310px;flex-shrink:0;background:var(--WH);border-left:1px solid var(--BD);display:flex;flex-direction:column;overflow:hidden}
+.pool-hdr{background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:9px 12px;flex-shrink:0}
+.pool-hdr-t{font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.pool-hdr button{background:none;border:none;color:rgba(255,255,255,.5);font-size:15px;line-height:1}
+.pool-search-row{display:flex;align-items:center;border-bottom:1px solid var(--BD);flex-shrink:0}
+.pool-inp{flex:1;border:none;padding:8px 10px;font-size:12px;color:var(--TX);background:var(--WH)}
+.pool-inp:focus{outline:none;background:#f5fff7}
+.pool-srch-btn{background:none;border:none;border-left:1px solid var(--BD);padding:8px 10px;color:var(--MU);font-size:13px}
+.pool-more{background:none;border:none;border-left:1px solid var(--BD);padding:8px 10px;font-size:11px;color:var(--MU);white-space:nowrap}
+.pool-schools{display:flex;gap:3px;flex-wrap:wrap;padding:5px 8px;border-bottom:1px solid var(--BD);flex-shrink:0;background:#fafafa}
+.psf{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;border:1px solid #ddd;color:var(--MU);cursor:pointer;transition:all .1s}
+.psf:hover,.psf.on{background:var(--GD);border-color:var(--GD);color:#fff}
+.pool-pos-row{display:flex;gap:3px;flex-wrap:wrap;padding:5px 8px;border-bottom:1px solid var(--BD);flex-shrink:0;background:#f5f5f5}
+.ppf{font-size:9px;font-weight:700;padding:2px 6px;border-radius:2px;border:1px solid #ddd;color:var(--MU);cursor:pointer;transition:all .1s}
+.ppf:hover,.ppf.on{background:#333;border-color:#333;color:#fff}
+.pool-cols{display:grid;grid-template-columns:16px 1fr 42px 28px;gap:3px;padding:5px 10px;background:#f5f5f5;border-bottom:1px solid var(--BD);flex-shrink:0}
+.pcol{font-size:9px;font-weight:700;color:var(--MU);text-transform:uppercase;letter-spacing:.4px}
+.pcol.r{text-align:right}
+.pool-list{flex:1;overflow-y:auto}
+.pp-item{display:grid;grid-template-columns:16px 1fr 42px 28px;gap:3px;align-items:center;padding:6px 10px;border-bottom:1px solid #f5f5f5;transition:background .1s;cursor:pointer}
+.pp-item:hover{background:#f5fff7}
+.pp-item.inq{background:#f0fff4}
+.pp-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pp-info{min-width:0}
+.pp-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-meta{font-size:10px;color:var(--MU)}
+.pp-pr-wrap{text-align:right}
+.pp-price{font-size:11px;font-weight:600}
+.pp-avg{font-size:9px;color:var(--MU)}
+.pp-add{width:24px;height:24px;border-radius:2px;border:none;background:var(--GD);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:background .12s;flex-shrink:0;margin-left:auto}
+.pp-add:hover{background:var(--GDD)}
+.pp-add.in{background:#ccc;color:#888;cursor:default}
+
+/* ══ AUTH OVERLAY ══ */
+.auth-ov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(5px);padding:14px}
+.auth-ov.off{display:none}
+.auth-box{background:var(--WH);border-radius:6px;width:100%;max-width:375px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.auth-top{background:#111;padding:20px 22px;text-align:center}
+.auth-top-logo{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:4px}
+.auth-gps{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:15px;color:#000;background:var(--G);padding:2px 7px;border-radius:2px;letter-spacing:1px}
+.auth-fantasy{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:22px;color:var(--G);letter-spacing:-.5px}
+.auth-sub{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px}
+.auth-body{padding:20px}
+.auth-tabs{display:flex;border-bottom:2px solid #eee;margin-bottom:15px}
+.atab{flex:1;text-align:center;padding:8px;font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:12px;color:#aaa;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .14s;text-transform:uppercase;letter-spacing:.5px}
+.atab.on{color:var(--GD);border-bottom-color:var(--GD)}
+.af{display:flex;flex-direction:column;gap:10px}
+.af.off{display:none}
+.af-lbl{font-size:9px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px}
+.af-inp{width:100%;border:1px solid #ddd;padding:9px 11px;border-radius:3px;font-size:13px;transition:border .14s}
+.af-inp:focus{outline:none;border-color:var(--GD)}
+.af-btn{background:var(--GD);color:#fff;border:none;padding:10px;border-radius:3px;font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.8px;text-transform:uppercase}
+.af-btn:hover{background:var(--GDD)}
+.af-btn.gold{background:var(--GOLD);color:#000}
+.af-div{text-align:center;font-size:11px;color:#aaa}
+.af-msg{font-size:11px;padding:7px 10px;border-radius:3px;text-align:center}
+.af-msg.ok{background:#e8f5e9;color:#2e7d32}
+.af-msg.er{background:#ffebee;color:#c62828}
+.af-adm{text-align:center;font-size:11px;color:#aaa;margin-top:4px}
+.af-adm span{color:var(--BLUE);cursor:pointer}
+
+/* ══ ADMIN MODAL ══ */
+.adm-ov{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:600;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
+.adm-ov.off{display:none}
+.adm-modal{background:var(--WH);border-radius:6px;width:100%;max-width:900px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;max-height:calc(100vh - 24px);overflow:hidden}
+.adm-hdr{background:#111;padding:12px 16px;border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.adm-hdr h2{font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:17px;color:#fff;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.adm-hdr-badge{background:var(--G);color:#000;font-size:9px;padding:2px 6px;border-radius:2px;letter-spacing:.5px}
+.adm-hdr button{background:none;border:none;color:rgba(255,255,255,.5);font-size:18px}
+.adm-tabs{display:flex;border-bottom:2px solid #eee;padding:0 14px;overflow-x:auto;flex-shrink:0}
+.adm-tab{padding:8px 12px;font-size:11px;font-weight:700;color:#aaa;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;text-transform:uppercase;letter-spacing:.5px;transition:all .14s;white-space:nowrap}
+.adm-tab.on{color:var(--GD);border-bottom-color:var(--GD)}
+.adm-body{padding:16px;overflow-y:auto;overflow-x:hidden;flex:1;-webkit-overflow-scrolling:touch}
+.ap{display:none}
+.ap.on{display:block}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.fgrid.two{grid-template-columns:1fr 1fr}
+.fgrid.four{grid-template-columns:repeat(4,1fr)}
+.fgrid.one{grid-template-columns:1fr}
+.fgi{display:flex;flex-direction:column;gap:3px}
+.fgi label{font-size:9px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.7px}
+.fgi input,.fgi select{border:1px solid #ddd;padding:7px 9px;border-radius:3px;font-size:12px}
+.fgi input:focus,.fgi select:focus{outline:none;border-color:var(--GD)}
+.tb{font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:.5px;padding:6px 12px;border-radius:3px;border:none;cursor:pointer;text-transform:uppercase;transition:all .14s}
+.tb.g{background:var(--GD);color:#fff}.tb.g:hover{background:var(--GDD)}
+.tb.r{background:#ffebee;color:var(--RED);border:1px solid #ffcdd2}
+.tb.b{background:#e3f2fd;color:var(--BLUE);border:1px solid #bbdefb}
+.tb.gy{background:#f5f5f5;color:#555;border:1px solid #ddd}
+.tb.o{background:#fff3e0;color:#e65100;border:1px solid #ffe0b2}
+.dtbl{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
+.dtbl th{background:#f5f5f5;padding:6px 8px;text-align:left;border:1px solid #eee;font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:#888}
+.dtbl td{padding:6px 8px;border:1px solid #f0f0f0}
+.dtbl tr:hover td{background:#f9fff9}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:6px;margin-bottom:10px}
+.sgi{background:#f8f9fa;border:1px solid #eee;border-radius:3px;padding:8px}
+.sgi-nm{font-size:11px;font-weight:700;color:#333;margin-bottom:1px}
+.sgi-sc{font-size:9px;color:#888;margin-bottom:5px}
+.sgi-inp{width:100%;border:1px solid #ddd;padding:4px;border-radius:2px;font-size:13px;text-align:center}
+.sgi-inp:focus{outline:none;border-color:var(--GD)}
+.dz{border:1px solid #ffcdd2;background:#fff9f9;border-radius:3px;padding:11px;margin-top:12px}
+.dz h4{color:var(--RED);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+/* Edit player inline */
+.edit-row td{background:#fffbf0!important}
+.edit-inp{border:1px solid var(--GOLD);padding:3px 5px;border-radius:2px;font-size:11px;width:100%;min-width:60px}
+/* Price change badge */
+.price-up{color:#2e7d32;font-size:9px;font-weight:700}
+.price-dn{color:var(--RED);font-size:9px;font-weight:700}
+
+/* Market view */
+.mkt-card{background:var(--WH);border-radius:4px;border:1px solid var(--BD);padding:11px 14px;margin-bottom:7px;display:flex;align-items:center;gap:12px;transition:box-shadow .15s;cursor:pointer}
+.mkt-card:hover{box-shadow:0 3px 12px rgba(0,0,0,.1)}
+.mkt-card.inq{border-color:var(--GD);background:#f0fff4}
+.mkt-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;font-family:'Roboto Condensed',sans-serif;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.mkt-info{flex:1;min-width:0}
+.mkt-name{font-size:13px;font-weight:700;color:var(--TX)}
+.mkt-meta{font-size:11px;color:var(--MU);margin-top:1px}
+.mkt-right{text-align:right;flex-shrink:0}
+.mkt-price{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:19px;color:var(--BLUE)}
+.mkt-pts{font-size:10px;color:var(--GD);font-weight:600;margin-top:1px}
+.mkt-add-btn{background:var(--GD);color:#fff;border:none;width:30px;height:30px;border-radius:3px;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .12s;margin-left:8px}
+.mkt-add-btn:hover{background:var(--GDD)}
+.mkt-add-btn.in{background:#ccc;color:#888;cursor:default}
+.mkt-status{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:700;padding:2px 5px;border-radius:2px;margin-left:5px}
+.mkt-status.avail{background:#e8f5e9;color:#2e7d32}
+.mkt-status.inj{background:#ffebee;color:#c62828}
+.mkt-status.sus{background:#fff8e1;color:#e65100}
+.mkt-status.tbc{background:#f5f5f5;color:#888}
+.mkt-sch-header{font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--MU);padding:10px 0 5px;border-bottom:1px solid var(--BD);margin-bottom:6px}
+.price-preset{background:#f0f8ff;border:1px solid #bbdefb;color:var(--BLUE);font-size:10px;font-weight:700;padding:3px 8px;border-radius:2px;cursor:pointer;transition:all .12s}
+.price-preset:hover{background:var(--BLUE);color:#fff}
+/* CSV import */
+.csv-drop{border:2px dashed #ddd;border-radius:4px;padding:16px;text-align:center;color:var(--MU);font-size:12px;cursor:pointer;transition:all .15s;background:#fafafa}
+.csv-drop:hover,.csv-drop.drag{border-color:var(--GD);background:#f5fff7;color:#2e7d32}
+/* Admin stats cards */
+.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.adm-stat-card{background:#f8f9fa;border:1px solid #eee;border-radius:4px;padding:10px 13px}
+.adm-stat-lbl{font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.adm-stat-val{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:22px;color:var(--TX)}
+/* Bulk price tool */
+.bulk-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#f8f9fa;border:1px solid #eee;border-radius:3px;padding:9px 11px;margin-bottom:10px}
+.bulk-bar label{font-size:10px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.5px}
+/* toast + loader */
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(60px);background:#1a1a1a;color:#fff;padding:8px 16px;border-radius:3px;font-size:12px;font-weight:500;z-index:2000;opacity:0;transition:all .28s;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.3);border-left:3px solid var(--G)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.err{border-left-color:var(--RED)}
+.toast.ok{border-left-color:var(--G)}
+#ldr{position:fixed;inset:0;background:#0a0a0a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:14px}
+#ldr.off{display:none}
+.spin{width:32px;height:32px;border:3px solid rgba(255,255,255,.08);border-top-color:var(--G);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* School jersey colours */
+.j-joeys{background:linear-gradient(135deg,#b50018,#e8003c)}
+.j-riverview{background:linear-gradient(135deg,#002d80,#0050cc)}
+.j-shore{background:linear-gradient(135deg,#1e1e1e,#555)}
+.j-kings{background:linear-gradient(135deg,#6e0000,#ae1800)}
+.j-newington{background:linear-gradient(135deg,#003200,#008c00)}
+.j-scots{background:linear-gradient(135deg,#001060,#2244bb)}
+
+/* Status dots */
+.d-green{background:#00c853}
+.d-grey{background:#bbb}
+.d-amber{background:var(--GOLD)}
+.d-red{background:var(--RED)}
+
+/* Lockout banner */
+#lockout-banner{display:none;background:#b71c1c;color:#fff;text-align:center;padding:7px 14px;font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:.4px;flex-shrink:0;z-index:300}
+#lockout-banner.show{display:block}
+/* Leagues */
+.league-card{background:var(--WH);border:1px solid var(--BD);border-radius:4px;padding:14px;margin-bottom:10px;max-width:560px}
+.league-card h4{font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:14px;margin-bottom:4px}
+.league-badge{display:inline-block;background:#e3f2fd;color:var(--BLUE);font-size:9px;font-weight:700;padding:2px 6px;border-radius:2px;margin-left:6px;letter-spacing:.4px}
+.league-badge.owner{background:#e8f5e9;color:#2e7d32}
+.lg-lb-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+.lg-lb-tbl th{background:#1a1a1a;color:rgba(255,255,255,.55);padding:7px 10px;font-size:9px;text-transform:uppercase;letter-spacing:.5px;text-align:left}
+.lg-lb-tbl td{padding:8px 10px;border-bottom:1px solid #f5f5f5}
+.lg-lb-tbl tr:hover td{background:#f7fff8}
+.lg-lb-you td{background:#f0fff4!important}
+/* ══════════ MOBILE RESPONSIVE ══════════ */
+@media(max-width:768px){
+
+  /* Body base */
+  body{font-size:14px}
+
+  /* Header */
+  #hdr{height:44px;padding:0 12px}
+  .logo-gps{font-size:12px}
+  .logo-fantasy{font-size:20px}
+  .hdr-partner{display:none}
+  .hdr-user{font-size:13px}
+  .hdr-av{width:28px;height:28px;font-size:10px}
+  .hdr-adm{font-size:12px;padding:5px 10px}
+
+  /* Ticker - slightly taller for touch */
+  #ticker{height:28px}
+
+  /* Sub nav - scrollable */
+  #snav{height:42px;padding:0 6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .snl{padding:0 10px;font-size:12px}
+  .snav-ham{display:none}
+
+  /* Stats bar - compact */
+  #sbar{height:auto;flex-wrap:wrap;padding:6px 10px;gap:4px}
+  .sbar-stats{flex-wrap:wrap;height:auto;gap:0}
+  .sstat{padding:4px 10px;min-width:60px;border-right:1px solid var(--BD)}
+  .sstat-lbl{font-size:8px}
+  .sstat-val{font-size:14px}
+  .sstat-sub{font-size:8px}
+  .sbar-right{width:100%;justify-content:flex-end;padding:4px 0 2px}
+  .save-btn{font-size:13px;padding:7px 18px}
+
+  /* Round tabs */
+  #rtabs{padding:0 8px}
+  .rt{padding:6px 10px;font-size:11px}
+
+  /* Main layout - stack vertically, hide sidebars by default */
+  #main{flex-direction:column;overflow-y:auto;overflow-x:hidden}
+
+  /* Hide sidebars on mobile - field is primary view */
+  #lsb{display:none}
+  #rsb{display:none;width:100%;border-left:none;border-top:1px solid var(--BD);max-height:55vh}
+
+  /* Centre takes full width */
+  #centre{width:100%;padding:8px 4px 80px;overflow-y:visible}
+
+  /* Field - full width on mobile */
+  #field{max-width:100%;padding:10px 4px 8px}
+  .fslot{width:58px}
+  .fcard{width:54px;min-height:50px;padding:4px 2px}
+  .fj{width:26px;height:26px;font-size:9px;margin-bottom:1px}
+  .fname{font-size:8px;max-width:50px}
+  .fprice{font-size:7px}
+  .fpts{font-size:7px}
+  .fpos{font-size:6px}
+  .prow{gap:2px}
+
+  /* Centre views */
+  .vp{padding:10px}
+  .vp-h{font-size:17px}
+
+  /* Leaderboard table */
+  .lb-tbl-wrap{max-width:100%;overflow-x:auto}
+  .lb-tbl th,.lb-tbl td{padding:8px 8px;font-size:11px}
+
+  /* Scoring grid - single col on mobile */
+  .sc-grid2{grid-template-columns:1fr}
+
+  /* Pool - full screen bottom sheet style */
+  #rsb.mob-open{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:500;border-radius:14px 14px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.18);max-height:75vh}
+
+  /* Mobile bottom nav */
+  #mob-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;z-index:490;border-top:1px solid #333;padding:0;height:58px;padding-bottom:env(safe-area-inset-bottom)}
+  .mob-nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:rgba(255,255,255,.45);font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;border:none;background:none;padding:6px 0}
+  .mob-nav-btn.on{color:var(--G)}
+  .mob-nav-btn svg,.mob-nav-btn .mob-icon{font-size:18px;line-height:1}
+
+  /* Auth box */
+  .auth-box{max-width:100%;margin:0;border-radius:10px}
+  .auth-body{padding:16px}
+
+  /* Admin modal */
+  .adm-modal{max-height:calc(100vh - 0px);border-radius:10px 10px 0 0}
+  .adm-ov{padding:0;align-items:flex-end}
+
+  /* Admin stats grid */
+  .adm-stats{grid-template-columns:repeat(2,1fr)}
+
+  /* Market cards */
+  .mkt-card{padding:9px 10px;gap:9px}
+  .mkt-av{width:34px;height:34px;font-size:11px}
+  .mkt-name{font-size:12px}
+  .mkt-price{font-size:17px}
+
+  /* Bench list */
+  .bench-list{max-height:40vh}
+  .bp-item{padding:6px 8px}
+  .bp-name{font-size:11px}
+
+  /* Pool list */
+  .pp-item{padding:7px 10px}
+  .pp-name{font-size:12px}
+
+  /* Trade dots */
+  .tr-card{padding:12px}
+
+  /* Toast higher up on mobile so it clears bottom nav */
+  .toast{bottom:70px}
+}
+
+/* Very small phones */
+@media(max-width:375px){
+  .fslot{width:50px}
+  .fcard{width:46px}
+  .fj{width:22px;height:22px;font-size:8px}
+  .fname{font-size:7px;max-width:42px}
+  .snl{padding:0 8px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="ldr">
+  <div style="display:flex;align-items:center;gap:6px">
+    <span style="font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:15px;color:#000;background:var(--G);padding:3px 8px;border-radius:2px;letter-spacing:1px">GPS</span>
+    <span style="font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:28px;color:var(--G);letter-spacing:-.5px">FANTASY</span>
+  </div>
+  <div class="spin"></div>
+  <div style="font-size:11px;color:rgba(255,255,255,.35);letter-spacing:1px">LOADING...</div>
+</div>
+
+<!-- AUTH OVERLAY -->
+<div class="auth-ov off" id="auth-ov">
+  <div class="auth-box">
+    <div class="auth-top">
+      <div class="auth-top-logo">
+        <span class="auth-gps">GPS</span>
+        <span class="auth-fantasy">FANTASY</span>
+      </div>
+      <div class="auth-sub">2026 AAGPS Rugby Season</div>
+    </div>
+    <div class="auth-body">
+      <div style="background:#f8f9fa;border:1px solid #eee;border-radius:4px;padding:11px 13px;margin-bottom:14px;font-size:11px;color:#555;line-height:1.7">
+        <div style="font-weight:700;color:#333;margin-bottom:4px;font-size:12px">How to join</div>
+        1. Pay the $10 entry fee via Stripe below<br>
+        2. The admin will send you a personal access code<br>
+        3. Enter your name, email &amp; code to get in<br>
+        <span style="color:#2e7d32;font-weight:600">✓ Once logged in, you'll stay logged in automatically</span>
+      </div>
+      <a href="https://buy.stripe.com/cNi3co8G72o5en68dNeZ202" target="_blank" style="display:block;background:#f9a825;color:#000;text-align:center;padding:10px;border-radius:3px;font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.8px;text-transform:uppercase;text-decoration:none;margin-bottom:14px">&#128179; PAY $10 ENTRY FEE</a>
+      <div class="af" id="af-li" style="gap:10px">
+        <div><div class="af-lbl">Team Name</div><input class="af-inp" type="text" id="li-name" placeholder="Your team name"/></div>
+        <div><div class="af-lbl">Email</div><input class="af-inp" type="email" id="li-e" placeholder="your@email.com"/></div>
+        <div>
+          <div class="af-lbl">Access Code</div>
+          <input class="af-inp" type="text" id="li-code" placeholder="e.g. GPS4F2A" style="text-transform:uppercase;letter-spacing:3px;font-weight:700;font-size:15px" oninput="this.value=this.value.toUpperCase()"/>
+          <div style="font-size:10px;color:#aaa;margin-top:3px">Code sent to you by the admin after payment</div>
+        </div>
+        <div id="li-m" class="af-msg" style="display:none"></div>
+        <button class="af-btn" onclick="doLogin()">ENTER &#8594;</button>
+      </div>
+      <div class="af-adm" style="margin-top:10px"><span onclick="document.getElementById('af-adm-wrap').classList.toggle('off')">Admin access &#9660;</span></div>
+      <div class="af off" id="af-adm-wrap" style="margin-top:10px">
+        <div><div class="af-lbl">Admin Password</div><input class="af-inp" type="password" id="adm-p" placeholder="Admin password"/></div>
+        <div id="adm-m" class="af-msg" style="display:none"></div>
+        <button class="af-btn" onclick="doAdm()">UNLOCK ADMIN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ ADMIN MODAL ══════ -->
+<div class="adm-ov off" id="adm-ov" onclick="if(event.target===this)closeAdmin()">
+  <div class="adm-modal">
+    <div class="adm-hdr">
+      <h2>⚙ Admin Panel <span class="adm-hdr-badge">ADMIN</span></h2>
+      <button onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="adm-tabs">
+      <div class="adm-tab on" onclick="aTab('pl',this)">👤 Players</div>
+      <div class="adm-tab" onclick="aTab('sc',this)">📊 Scores</div>
+      <div class="adm-tab" onclick="aTab('rl',this)">📋 Rules</div>
+      <div class="adm-tab" onclick="aTab('tm',this)">🏆 Teams</div>
+      <div class="adm-tab" onclick="aTab('tl',this)">🔄 Trade Log</div>
+      <div class="adm-tab" onclick="aTab('pay',this)">💳 Payments</div>
+      <div class="adm-tab" onclick="aTab('lg',this)">🏟 Leagues</div>
+      <div class="adm-tab" onclick="aTab('st',this)">⚙ Settings</div>
+    </div>
+    <div class="adm-body">
+
+      <!-- PLAYERS TAB -->
+      <div class="ap on" id="ap-pl">
+        <div class="adm-stats" id="adm-pl-stats"></div>
+        <!-- Add player form -->
+        <div style="background:#f8fff8;border:1px solid #c8e6c9;border-radius:4px;padding:12px;margin-bottom:12px">
+          <div style="font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:12px;color:#2e7d32;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">+ Add New Player</div>
+          <div class="fgrid four">
+            <div class="fgi"><label>#</label><input type="number" id="np-num" placeholder="#"/></div>
+            <div class="fgi"><label>Full Name</label><input type="text" id="np-name" placeholder="First Last"/></div>
+            <div class="fgi"><label>School</label>
+              <select id="np-sch">
+                <option>St Josephs</option><option>Riverview</option><option>Shore</option>
+                <option>Kings</option><option>Newington</option><option>Scots</option>
+              </select>
+            </div>
+            <div class="fgi">
+              <label>Price ($)</label>
+              <input type="number" id="np-price" placeholder="800000"/>
+              <div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap">
+                <button class="price-preset" onclick="$('np-price').value=1200000">$1.2M</button>
+                <button class="price-preset" onclick="$('np-price').value=1000000">$1M</button>
+                <button class="price-preset" onclick="$('np-price').value=800000">$800K</button>
+                <button class="price-preset" onclick="$('np-price').value=600000">$600K</button>
+                <button class="price-preset" onclick="$('np-price').value=400000">$400K</button>
+              </div>
+            </div>
+          </div>
+          <div class="fgrid two">
+            <div class="fgi"><label>Position</label>
+              <select id="np-pos">
+                <option>Loosehead Prop</option><option>Hooker</option><option>Tighthead Prop</option>
+                <option>Lock</option><option>Blindside Flanker</option><option>Openside Flanker</option>
+                <option>Number 8</option><option>Scrumhalf</option><option>Flyhalf</option>
+                <option>Left Wing</option><option>Inside Centre</option><option>Outside Centre</option>
+                <option>Right Wing</option><option>Fullback</option><option>Utility</option>
+              </select>
+            </div>
+            <div class="fgi"><label>Status</label>
+              <select id="np-stat">
+                <option value="Available">Available</option>
+                <option value="Injured">Injured</option>
+                <option value="Suspended">Suspended</option>
+                <option value="TBC">TBC</option>
+              </select>
+            </div>
+          </div>
+          <button class="tb g" onclick="addPlayer()">+ Add Player</button>
+        </div>
+
+        <!-- CSV Import -->
+        <div style="background:#f8f9ff;border:1px solid #c5cae9;border-radius:4px;padding:12px;margin-bottom:12px">
+          <div style="font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:12px;color:#283593;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">📥 Bulk Import via CSV</div>
+          <div style="font-size:11px;color:#555;margin-bottom:8px">CSV format: <code style="background:#eee;padding:1px 5px;border-radius:2px;font-size:11px">num, name, school, position, price, status</code></div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+            <input type="file" id="csv-file" accept=".csv" style="font-size:11px" onchange="importCSV(this)"/>
+            <button class="tb b" onclick="downloadCSVTemplate()">⬇ Download Template</button>
+          </div>
+          <div id="csv-msg" style="margin-top:6px;font-size:11px;display:none"></div>
+        </div>
+
+        <!-- Bulk price tool -->
+        <div class="bulk-bar">
+          <label>Bulk Price Adjust:</label>
+          <select id="bp-sch" style="border:1px solid #ddd;padding:5px 7px;border-radius:3px;font-size:11px">
+            <option value="all">All Schools</option>
+            <option>St Josephs</option><option>Riverview</option><option>Shore</option>
+            <option>Kings</option><option>Newington</option><option>Scots</option>
+          </select>
+          <select id="bp-dir" style="border:1px solid #ddd;padding:5px 7px;border-radius:3px;font-size:11px">
+            <option value="up">Increase by</option><option value="dn">Decrease by</option>
+          </select>
+          <input type="number" id="bp-amt" placeholder="50000" style="border:1px solid #ddd;padding:5px 7px;border-radius:3px;font-size:11px;width:100px"/>
+          <button class="tb o" onclick="bulkPrice()">Apply</button>
+        </div>
+        <!-- Player search / filter -->
+        <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+          <input type="text" id="apl-srch" placeholder="Search players..." oninput="renderAP()" style="border:1px solid #ddd;padding:6px 9px;border-radius:3px;font-size:12px;flex:1;min-width:150px"/>
+          <select id="apl-sch" onchange="renderAP()" style="border:1px solid #ddd;padding:6px 9px;border-radius:3px;font-size:12px">
+            <option value="all">All Schools</option>
+            <option>St Josephs</option><option>Riverview</option><option>Shore</option>
+            <option>Kings</option><option>Newington</option><option>Scots</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="dtbl">
+            <thead><tr><th>#</th><th>Name</th><th>School</th><th>Position</th><th>Status</th><th>Price</th><th>Pts</th><th>Actions</th></tr></thead>
+            <tbody id="apl-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SCORES TAB -->
+      <div class="ap" id="ap-sc">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px" id="rd-btns"></div>
+        <div class="sgrid" id="score-grid"></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="tb g" onclick="saveScores()">💾 Save &amp; Update Leaderboard</button>
+          <button class="tb b" onclick="advanceRound()">⏭ Advance Round</button>
+          <button class="tb r" onclick="clearRdScores()">✕ Clear Round Scores</button>
+        </div>
+      </div>
+
+      <!-- RULES TAB -->
+      <div class="ap" id="ap-rl">
+        <div id="rules-list" style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px"></div>
+        <div class="fgrid">
+          <div class="fgi"><label>Rule Name</label><input type="text" id="nr-name" placeholder="e.g. Try scored"/></div>
+          <div class="fgi"><label>Points</label><input type="number" id="nr-pts" placeholder="10"/></div>
+          <div class="fgi"><label>Category</label>
+            <select id="nr-cat"><option>Attacking</option><option>Defence</option></select>
+          </div>
+        </div>
+        <button class="tb g" onclick="addRule()">+ Add Rule</button>
+        <button class="tb gy" style="margin-left:6px" onclick="saveRules()">💾 Save Rules</button>
+      </div>
+
+      <!-- TEAMS TAB -->
+      <div class="ap" id="ap-tm">
+        <div style="display:flex;align-items:flex-end;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+          <div class="fgi" style="flex:1;min-width:130px"><label>Override Score — Team</label>
+            <select id="ov-t" style="border:1px solid #ddd;padding:7px;border-radius:3px;width:100%;font-size:12px"></select>
+          </div>
+          <div class="fgi" style="width:85px"><label>Score</label>
+            <input type="number" id="ov-s" placeholder="0" style="border:1px solid #ddd;padding:7px;border-radius:3px;width:100%;font-size:12px"/>
+          </div>
+          <button class="tb b" onclick="applyOv()">Apply Override</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="dtbl">
+            <thead><tr><th>Rank</th><th>Team</th><th>Email</th><th>Cap Used</th><th>Score</th><th></th></tr></thead>
+            <tbody id="atm-body"></tbody>
+          </table>
+        </div>
+        <button class="tb r" style="margin-top:8px" onclick="clearAllTeams()">✕ Clear All Teams</button>
+      </div>
+
+      <!-- TRADE LOG TAB -->
+      <div class="ap" id="ap-tl">
+        <div style="overflow-x:auto">
+          <table class="dtbl">
+            <thead><tr><th>Round</th><th>Team</th><th>Out</th><th>In</th><th>Time</th></tr></thead>
+            <tbody id="atl-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div class="ap" id="ap-st">
+        <div class="fgrid two">
+          <div class="fgi"><label>Salary Cap ($)</label><input type="number" id="st-cap"/></div>
+          <div class="fgi"><label>Starters</label><input type="number" id="st-s"/></div>
+          <div class="fgi"><label>Bench Size</label><input type="number" id="st-b"/></div>
+          <div class="fgi"><label>Bench Scoring Spots</label><input type="number" id="st-bs"/></div>
+          <div class="fgi"><label>Trades Per Round</label><input type="number" id="st-tr"/></div>
+          <div class="fgi"><label>Current Round</label><input type="number" id="st-rd"/></div>
+        </div>
+        <div class="fgrid one">
+          <div class="fgi"><label>New Admin Password</label><input type="password" id="st-pw" placeholder="Leave blank to keep current"/></div>
+        </div>
+        <button class="tb g" onclick="saveSettings()">💾 Save Settings</button>
+        <div style="margin-top:14px;padding:12px;background:#fff8e1;border:1px solid #ffe082;border-radius:4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <div style="font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:13px">🔒 Squad Lockout</div>
+            <div style="font-size:11px;color:#666;margin-top:2px">Lock team selection before games. Users can't change squads until you unlock.</div>
+          </div>
+          <div style="display:flex;gap:7px;flex-shrink:0">
+            <button class="tb r" id="btn-lock" onclick="setLockout(true)">🔒 Lock Now</button>
+            <button class="tb g" id="btn-unlock" onclick="setLockout(false)">🔓 Unlock</button>
+          </div>
+          <div id="lock-status" style="font-size:11px;color:#888;width:100%"></div>
+        </div>
+        <div class="dz">
+          <h4>⚠ Danger Zone</h4>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="tb r" onclick="resetPlayers()">↺ Reset All Players</button>
+            <button class="tb r" onclick="clearAllTeams()">↺ Clear All Teams</button>
+            <button class="tb r" onclick="clearAllScores()">↺ Clear All Scores</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENTS TAB -->
+      <div class="ap off" id="ap-pay">
+        <div style="max-width:500px">
+          <div style="font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:16px;margin-bottom:6px">&#128179; Generate Access Code</div>
+          <div style="font-size:12px;color:#666;margin-bottom:16px;line-height:1.6">
+            Once you see a player's $10 payment in Stripe, enter their email below to generate their personal access code.
+            <strong>This code is how they log in</strong> — send it to them via text or email.
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="fgi"><label>Player's Email</label><input type="email" id="pay-email" placeholder="player@email.com"/></div>
+            <button class="tb g" style="align-self:flex-start;padding:9px 22px;font-size:13px" onclick="adminIssueCode()">&#9889; Generate Code</button>
+            <div id="pay-result" style="display:none;background:#e8f5e9;border:1px solid #a5d6a7;border-radius:4px;padding:14px;font-size:13px"></div>
+          </div>
+          <div style="margin-top:16px;padding-top:16px;border-top:1px solid #eee">
+            <div style="font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:13px;margin-bottom:6px">🔧 Fix Old Codes</div>
+            <div style="font-size:12px;color:#666;margin-bottom:10px;line-height:1.6">If users with old codes can't log in, click below to reactivate all existing codes in the database.</div>
+            <button class="tb b" onclick="reactivateAllCodes()">↺ Reactivate All Old Codes</button>
+            <div id="reactivate-result" style="display:none;margin-top:8px;font-size:12px;padding:8px 10px;border-radius:3px"></div>
+          </div>
+          <div style="margin-top:22px;padding-top:16px;border-top:1px solid #eee">
+            <div style="font-size:10px;font-weight:700;color:#aaa;letter-spacing:.6px;margin-bottom:10px;text-transform:uppercase">How it works</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#555">
+                <span style="background:#1a6b28;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">1</span>
+                Player clicks the Stripe link on the login screen and pays $10
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#555">
+                <span style="background:#1a6b28;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">2</span>
+                You receive a Stripe email confirmation with their email address
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#555">
+                <span style="background:#1a6b28;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">3</span>
+                Enter their email above and generate their unique code
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#555">
+                <span style="background:#1a6b28;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">4</span>
+                Text or email them the code — they enter it on the login screen to get in &#10003;
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEAGUES ADMIN TAB -->
+      <div class="ap" id="ap-lg">
+        <div style="max-width:560px">
+          <div style="font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:13px;margin-bottom:8px">All Leagues</div>
+          <div id="adm-leagues-list" style="margin-bottom:14px"></div>
+          <div style="font-size:11px;color:#888">Users create and join leagues from the Leagues tab. You can delete leagues here if needed.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div> (hidden on desktop via CSS) -->
+<div id="mob-nav" style="display:none">
+  <button class="mob-nav-btn on" id="mbn-team" onclick="mobNav('team')">
+    <span class="mob-icon">🏉</span>My Team
+  </button>
+  <button class="mob-nav-btn" id="mbn-pool" onclick="mobNav('pool')">
+    <span class="mob-icon">👤</span>Pool
+  </button>
+  <button class="mob-nav-btn" id="mbn-rankings" onclick="mobNav('rankings')">
+    <span class="mob-icon">🏆</span>Rankings
+  </button>
+  <button class="mob-nav-btn" id="mbn-trades" onclick="mobNav('trades')">
+    <span class="mob-icon">🔄</span>Trades
+  </button>
+  <button class="mob-nav-btn" id="mbn-scoring" onclick="mobNav('scoring')">
+    <span class="mob-icon">📊</span>Scoring
+  </button>
+</div>
+
+<!-- QUICK ADD PLAYER MODAL (admin only) -->
+<div id="qa-ov" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:700;align-items:center;justify-content:center;padding:14px">
+  <div style="background:#fff;border-radius:6px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden">
+    <div style="background:#111;padding:12px 16px;display:flex;align-items:center;justify-content:space-between">
+      <span style="font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:14px;color:#fff;text-transform:uppercase;letter-spacing:.5px">+ Add Player to Pool</span>
+      <button onclick="closeQuickAdd()" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <div style="padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:grid;grid-template-columns:80px 1fr;gap:8px">
+        <div class="fgi"><label>#</label><input type="number" id="qa-num" placeholder="#"/></div>
+        <div class="fgi"><label>Full Name *</label><input type="text" id="qa-name" placeholder="First Last"/></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="fgi"><label>School *</label>
+          <select id="qa-sch">
+            <option>St Josephs</option><option>Riverview</option><option>Shore</option>
+            <option>Kings</option><option>Newington</option><option>Scots</option>
+          </select>
+        </div>
+        <div class="fgi"><label>Status</label>
+          <select id="qa-stat">
+            <option value="Available">Available</option>
+            <option value="Injured">Injured</option>
+            <option value="Suspended">Suspended</option>
+            <option value="TBC">TBC</option>
+          </select>
+        </div>
+      </div>
+      <div class="fgi"><label>Position *</label>
+        <select id="qa-pos">
+          <option>Loosehead Prop</option><option>Hooker</option><option>Tighthead Prop</option>
+          <option>Lock</option><option>Blindside Flanker</option><option>Openside Flanker</option>
+          <option>Number 8</option><option>Scrumhalf</option><option>Flyhalf</option>
+          <option>Left Wing</option><option>Inside Centre</option><option>Outside Centre</option>
+          <option>Right Wing</option><option>Fullback</option><option>Utility</option>
+        </select>
+      </div>
+      <div class="fgi">
+        <label>Price ($) *</label>
+        <input type="number" id="qa-price" placeholder="e.g. 800000"/>
+        <div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap">
+          <button class="price-preset" onclick="$('qa-price').value=1200000">$1.2M</button>
+          <button class="price-preset" onclick="$('qa-price').value=1000000">$1M</button>
+          <button class="price-preset" onclick="$('qa-price').value=800000">$800K</button>
+          <button class="price-preset" onclick="$('qa-price').value=600000">$600K</button>
+          <button class="price-preset" onclick="$('qa-price').value=400000">$400K</button>
+        </div>
+      </div>
+      <div id="qa-msg" style="display:none;font-size:11px;padding:6px 10px;border-radius:3px"></div>
+      <button class="tb g" style="width:100%;padding:10px;font-size:13px" onclick="quickAddPlayer()">+ Add to Player Pool</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<div id="hdr">
+  <div class="logo">
+    <span class="logo-gps">GPS</span>
+    <span class="logo-fantasy">FANTASY</span>
+  </div>
+  <div class="hdr-r">
+    <div class="hdr-partner">Presented by <span>MITRE 10</span></div>
+    <div class="hdr-user" onclick="handleAuth()">
+      <div class="hdr-av" id="hdr-av">?</div>
+      <span id="hdr-uname">Log In</span>
+    </div>
+    <button class="hdr-adm" id="hdr-adm" onclick="openAdmin()">⚙ Admin</button>
+  </div>
+</div>
+
+<!-- ══ TICKER ══ -->
+<div id="ticker">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<!-- LOCKOUT BANNER -->
+<div id="lockout-banner">🔒 TEAM SELECTION LOCKED — Admin has locked squads before this round. Check back after the game.</div>
+
+<!-- ══ SUB NAV ══ -->
+<div id="snav">
+  <span class="snav-ham">☰</span>
+  <div class="snl on" onclick="showV('team',this)">My Team</div>
+  <div class="snl" onclick="showV('trades',this)">Trades</div>
+  <div class="snl" onclick="showV('rankings',this)">Rankings</div>
+  <div class="snl" onclick="showV('leagues',this)">Leagues</div>
+  <div class="snl" onclick="showV('scoring',this)">Scoring</div>
+</div>
+
+<!-- ══ STATS BAR ══ -->
+<div id="sbar">
+  <div class="sbar-stats">
+    <div class="sstat"><div class="sstat-lbl">Round Score</div><div class="sstat-val" id="sb-rs">—</div></div>
+    <div class="sstat"><div class="sstat-lbl">Overall Score</div><div class="sstat-val" id="sb-os">—</div><div class="sstat-sub" id="sb-sub"></div></div>
+    <div class="sstat"><div class="sstat-lbl">Overall Rank</div><div class="sstat-val" id="sb-rk">—</div></div>
+    <div class="sstat"><div class="sstat-lbl">Trades Left</div><div class="sstat-val" id="sb-tr">—</div></div>
+    <div class="sstat"><div class="sstat-lbl">Salary Left</div><div class="sstat-val" id="sb-sal">$11M</div></div>
+  </div>
+  <div class="sbar-right">
+    <button class="save-btn" onclick="submitSquad()">SAVE</button>
+  </div>
+</div>
+
+<!-- ══ ROUND TABS ══ -->
+<div id="rtabs"></div>
+
+<!-- ══ MAIN ══ -->
+<div id="main">
+
+  <!-- LEFT: Reserves Bench -->
+  <div id="lsb">
+    <div class="sb-hdr">
+      <span class="sb-hdr-t">Reserves Bench</span>
+      <button onclick="togglePanel('lsb')">✕</button>
+    </div>
+    <div class="sb-cols">
+      <div class="sc-lbl"></div><div class="sc-lbl"></div>
+      <div class="sc-lbl">Player</div>
+      <div class="sc-lbl">Price</div>
+      <div class="sc-lbl"></div>
+    </div>
+    <div class="bench-list" id="bench-list">
+      <div style="padding:22px;text-align:center;color:#bbb;font-size:12px">No bench players yet</div>
+    </div>
+  </div>
+
+  <!-- CENTRE -->
+  <div id="centre">
+
+    <!-- MY TEAM VIEW -->
+    <div id="v-team" style="display:flex;flex-direction:column;align-items:center;width:100%">
+      <div class="tnbar">
+        <div class="tnbar-name" id="tn-lbl">My Team</div>
+        <div class="tnbar-r">
+          <span class="tnbar-count" id="sq-count">0 / 23</span>
+          <select class="price-sort" onchange="sortPool(this.value)">
+            <option value="pd">Price ↓</option>
+            <option value="pa">Price ↑</option>
+            <option value="pts">Points ↓</option>
+            <option value="az">A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div id="field"></div>
+    </div>
+
+    <!-- RANKINGS VIEW -->
+    <div class="vp" id="v-rankings">
+      <div class="vp-h">🏆 Rankings</div>
+      <div class="lb-tbl-wrap">
+        <table class="lb-tbl">
+          <thead><tr><th>Rank</th><th>Manager</th><th>Squad</th><th>Cap Used</th><th>Total Pts</th></tr></thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SCORING VIEW -->
+    <div class="vp" id="v-scoring">
+      <div class="vp-h">📊 Scoring System</div>
+      <div class="sc-grid2">
+        <div class="sc-crd"><div class="sc-hdr">⚔️ Attacking</div><div id="sc-atk"></div></div>
+        <div class="sc-crd"><div class="sc-hdr">🛡️ Defence &amp; Other</div><div id="sc-def"></div></div>
+      </div>
+    </div>
+
+    <!-- TRADES VIEW -->
+    <div class="vp" id="v-trades">
+      <div class="vp-h">🔄 Trades</div>
+      <div class="tr-card">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:34px;color:var(--TX)" id="tr-big">3</div>
+          <div><div style="font-weight:700;font-size:14px">Trades Remaining</div><div style="font-size:11px;color:var(--MU)">Resets each round</div></div>
+        </div>
+        <div class="tr-dots" id="tr-dots"></div>
+      </div>
+      <div style="background:var(--WH);border-radius:4px;border:1px solid var(--BD);overflow:hidden;max-width:560px">
+        <div style="background:#1a1a1a;color:#fff;padding:9px 13px;font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px">Trade History</div>
+        <table class="dtbl"><thead><tr><th>Round</th><th>Out</th><th>In</th><th>Time</th></tr></thead><tbody id="tl-view"></tbody></table>
+      </div>
+    </div>
+
+    <!-- LEAGUES VIEW -->
+    <div class="vp" id="v-leagues">
+      <div class="vp-h">🏟 Leagues</div>
+      <div id="leagues-body"></div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: Player Pool -->
+  <div id="rsb">
+    <div class="pool-hdr">
+      <span class="pool-hdr-t">Player Pool</span>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button id="pool-add-btn" onclick="openQuickAdd()" style="display:none;background:var(--G);color:#000;border:none;width:24px;height:24px;border-radius:50%;font-size:16px;font-weight:900;line-height:1;align-items:center;justify-content:center" title="Add Player">+</button>
+        <button onclick="togglePanel('rsb')">✕</button>
+      </div>
+    </div>
+    <div class="pool-search-row">
+      <input class="pool-inp" type="text" id="pool-srch" placeholder="Search Players..." oninput="renderPool()"/>
+      <button class="pool-srch-btn">🔍</button>
+      <button class="pool-more" onclick="togglePoolFilters()">More filters ▾</button>
+    </div>
+    <div class="pool-schools" id="pool-schools">
+      <button class="psf on" onclick="setF('all',this)">All</button>
+      <button class="psf" onclick="setF('St Josephs',this)">Joeys</button>
+      <button class="psf" onclick="setF('Riverview',this)">Riverview</button>
+      <button class="psf" onclick="setF('Shore',this)">Shore</button>
+      <button class="psf" onclick="setF('Kings',this)">Kings</button>
+      <button class="psf" onclick="setF('Newington',this)">Newington</button>
+      <button class="psf" onclick="setF('Scots',this)">Scots</button>
+    </div>
+    <div class="pool-pos-row" id="pool-pos-row" style="display:none">
+      <button class="ppf on" onclick="setPF('all',this)">All</button>
+      <button class="ppf" onclick="setPF('Prop',this)">Prop</button>
+      <button class="ppf" onclick="setPF('Hooker',this)">Hooker</button>
+      <button class="ppf" onclick="setPF('Lock',this)">Lock</button>
+      <button class="ppf" onclick="setPF('Flanker',this)">Flanker</button>
+      <button class="ppf" onclick="setPF('Number 8',this)">No.8</button>
+      <button class="ppf" onclick="setPF('Scrumhalf',this)">SH</button>
+      <button class="ppf" onclick="setPF('Flyhalf',this)">FH</button>
+      <button class="ppf" onclick="setPF('Centre',this)">CTR</button>
+      <button class="ppf" onclick="setPF('Wing',this)">Wing</button>
+      <button class="ppf" onclick="setPF('Fullback',this)">FB</button>
+    </div>
+    <div class="pool-cols">
+      <div class="pcol"></div>
+      <div class="pcol">Player</div>
+      <div class="pcol r">Price</div>
+      <div class="pcol r">Add</div>
+    </div>
+    <div class="pool-list" id="pool-list"></div>
+    <!-- Login gate shown when not logged in -->
+    <div id="pool-gate" style="display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:10px">
+      <div style="font-size:28px">🔒</div>
+      <div style="font-weight:700;font-size:13px;color:var(--TX)">Log in to view players</div>
+      <div style="font-size:11px;color:var(--MU);margin-bottom:4px">You need an account to browse the player pool and build your team.</div>
+      <button class="tb g" style="padding:8px 20px" onclick="$('auth-ov').classList.remove('off')">Log In / Register</button>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+/* ══════════ STATE ══════════ */
+let S={
+  players:[],
+  rules:[
+    {n:'Try scored',p:10,c:'Attacking'},{n:'Try assist',p:6,c:'Attacking'},
+    {n:'Conversion',p:2,c:'Attacking'},{n:'Penalty goal',p:3,c:'Attacking'},
+    {n:'Metres run (per 10m)',p:1,c:'Attacking'},{n:'Linebreak',p:4,c:'Attacking'},
+    {n:'Tackle break',p:2,c:'Attacking'},{n:'Tackle made',p:1,c:'Defence'},
+    {n:'Turnover won',p:4,c:'Defence'},{n:'Lineout won',p:2,c:'Defence'},
+    {n:'Yellow card',p:-4,c:'Defence'},{n:'Red card',p:-8,c:'Defence'},
+  ],
+  cfg:{cap:11000000,starters:15,bench:4,benchScore:4,trades:3,round:1,pwd:'admin123',locked:false},
+  teams:[],tradeLog:[],scores:{},leagues:[],
+  filt:'all',pfilt:'all',sort:'pd',
+};
+let U={uid:null,email:null,name:null,isAdmin:false,squad:[],starters:null,bench:null,benchPicks:[],trades:3,lastRound:0};
+
+/* ══════════ UTILS ══════════ */
+const $=id=>document.getElementById(id);
+const f$=v=>'$'+Number(v).toLocaleString();
+function pid(p){return p.id||(p.num+'_'+(p.name||'').replace(/\s+/g,'_'));}
+function gp(id){return S.players.find(p=>pid(p)===id);}
+function jcls(s){const m={'St Josephs':'joeys','Riverview':'riverview','Shore':'shore','Kings':'kings','Newington':'newington','Scots':'scots'};return 'j-'+(m[s]||'shore');}
+function ini(n){return(n||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();}
+const ADMIN_SYNC_KEYS=['players','cfg','rules','scores','tradeLog','leagues'];
+function sv(k,v){localStorage.setItem('gpsfantasy_'+k,JSON.stringify(v));broadcast(k);if(!_suppressWrite&&window.FB&&window.FB.setKey&&ADMIN_SYNC_KEYS.includes(k))window.FB.setKey(k,v);}
+function lv(k){try{return JSON.parse(localStorage.getItem('gpsfantasy_'+k));}catch{return null;}}
+function toast(msg,t='ok'){const el=$('tst');el.textContent=msg;el.className='toast show '+(t==='err'?'err':'ok');clearTimeout(el._t);el._t=setTimeout(()=>el.className='toast',3200);}
+function setMsg(id,msg,t){const el=$(id);el.textContent=msg;el.className='af-msg '+t;el.style.display='block';}
+function statusDot(s){if(s==='Injured')return 'd-red';if(s==='Suspended')return 'd-amber';if(s==='TBC')return 'd-grey';return 'd-green';}
+
+/* ══════════ LIVE SYNC — BROADCAST CHANNEL + FIREBASE ══════════ */
+let _suppressWrite=false; // true while applying a remote update so sv() does not push it back to Firestore
+function applyRemoteUpdate(key,value,showToast){
+  if(value==null)return;
+  _suppressWrite=true;
+  try{
+    if(key==='players'){S.players=value;try{renderPool();renderField();renderAdmStats();if(document.getElementById('apl-body'))renderAP();}catch(e){}}
+    else if(key==='scores'){S.scores=value;try{renderField();renderLB();updateSB();}catch(e){}}
+    else if(key==='cfg'){S.cfg=Object.assign(S.cfg,value);S.cfg.bench=4;try{renderAll();applyLockoutUI();}catch(e){}}
+    else if(key==='teams'){S.teams=value;try{renderLB();updateSB();}catch(e){}}
+    else if(key==='rules'){S.rules=value;try{renderScoring();}catch(e){}}
+    else if(key==='tradeLog'||key==='tradelog'){S.tradeLog=value;try{renderTradeDots();}catch(e){}}
+    else if(key==='leagues'){S.leagues=value;try{renderLeagues();renderAdmLeagues();}catch(e){}}
+    else if(key==='users'){sv('users',value);}
+    // mirror to localStorage cache (without triggering another broadcast/Firestore write)
+    try{localStorage.setItem('gpsfantasy_'+key,JSON.stringify(value));}catch(e){}
+  }finally{_suppressWrite=false;}
+  if(showToast)try{toast('🔄 '+key+' updated live');}catch(e){}
+}
+window.applyRemoteUpdate=applyRemoteUpdate;
+
+let bc=null;
+function initBroadcast(){
+  if(!window.BroadcastChannel)return;
+  bc=new BroadcastChannel('gpsfantasy');
+  bc.onmessage=(e)=>{const {key,value}=e.data;applyRemoteUpdate(key,value,true);};
+}
+function broadcast(key){
+  if(!bc)return;
+  bc.postMessage({key,value:S[key]});
+}
+initBroadcast();
+
+/* ══════════ AUTH ══════════ */
+function handleAuth(){if(U.uid)doLogout();else $('auth-ov').classList.remove('off');}
+
+async function doLogin(){
+  const nm=($('li-name').value||'').trim();
+  const e=($('li-e').value||'').trim().toLowerCase();
+  const code=($('li-code').value||'').trim().toUpperCase();
+  if(!nm||!e||!code){setMsg('li-m','Please fill in all fields','er');return;}
+  if(!/^[^@]+@[^@]+\.[^@]+$/.test(e)){setMsg('li-m','Please enter a valid email','er');return;}
+  setMsg('li-m','Checking code...','ok');
+
+  // Verify code against Supabase
+  let approved=false;
+  if(window.FB&&window.FB.loadPayCode){
+    approved=await window.FB.loadPayCode(e,code);
+  } else {
+    // Fallback: check localStorage (for offline/testing)
+    const stored=lv('paycode_'+e.replace(/[^a-z0-9]/gi,'_'));
+    if(stored&&stored.code===code) approved=true;
+  }
+  if(!approved){
+    setMsg('li-m','❌ Invalid code. Contact admin.','er');return;
+  }
+
+  // Code valid — load or create account
+  let account=null;
+  if(window.FB&&window.FB.loadUserAccount){
+    account=await window.FB.loadUserAccount(e);
+  } else {
+    const us=lv('users')||{};
+    account=us[e]?{...us[e],email:e}:null;
+  }
+
+  if(!account){
+    // First time login — create account
+    const newAcc={name:nm,squad:[],benchPicks:[],trades:S.cfg.trades,lastRound:0,paid:true};
+    if(window.FB&&window.FB.saveUserAccount){
+      await window.FB.saveUserAccount(e,newAcc);
+    } else {
+      const us=lv('users')||{};
+      us[e]=newAcc;
+      localStorage.setItem('gpsfantasy_users',JSON.stringify(us));
+    }
+    account={...newAcc,email:e};
+  } else {
+    // Returning user — load their latest squad (most up to date source)
+    if(window.FB&&window.FB.loadUserSquad){
+      const sq=await window.FB.loadUserSquad(e);
+      if(sq){
+        account.squad=sq.squad||account.squad||[];
+        account.bench_picks=sq.benchPicks||account.bench_picks||[];
+        account.trades=sq.trades??account.trades;
+        account.last_round=sq.lastRound||account.last_round;
+      }
+    }
+    // Always update name in case they changed it
+    account.name=nm||account.name;
+  }
+
+  // Code is tied to email — do NOT consume it so user can log in again any time
+
+  Object.assign(U,{uid:e,email:e,name:account.name||nm,
+    squad:account.squad||[],starters:null,bench:null,
+    benchPicks:account.bench_picks||account.benchPicks||[],
+    trades:account.trades??S.cfg.trades,
+    lastRound:account.last_round||account.lastRound||0});
+
+  // ── Save session so user is automatically logged in next time ──
+  localStorage.setItem('gpsfantasy_session', JSON.stringify({
+    uid:e, email:e, name:account.name||nm, savedAt:Date.now()
+  }));
+
+  $('auth-ov').classList.add('off');updateUI();renderAll();
+  toast('Welcome, '+U.name+'! 🏉');
+}
+
+async function doAdm(){
+  const p=$('adm-p').value;
+  if(p===S.cfg.pwd){
+    U.isAdmin=true;
+    $('hdr-adm').style.display='block';
+    $('auth-ov').classList.add('off');updateUI();
+    toast('Admin access granted ✓');
+  }else{setMsg('adm-m','Incorrect password','er');}
+}
+function doLogout(){
+  if(U._sessionCheck)clearInterval(U._sessionCheck);
+  Object.assign(U,{uid:null,email:null,name:null,isAdmin:false,squad:[],starters:null,bench:null,benchPicks:[],trades:3,lastRound:0,_sessionCheck:null});
+  // Clear saved session so they won't be auto-logged back in
+  localStorage.removeItem('gpsfantasy_session');
+  updateUI();renderAll();toast('Logged out');
+}
+
+async function saveU(){
+  if(!U.uid)return;
+  // Save locally
+  const us=lv('users')||{};
+  us[U.email]=Object.assign(us[U.email]||{},{squad:U.squad,benchPicks:U.benchPicks,trades:U.trades,lastRound:U.lastRound});
+  localStorage.setItem('gpsfantasy_users',JSON.stringify(us));
+  // Save privately to Supabase (only this user's row)
+  if(window.FB&&window.FB.saveUserSquad){
+    await window.FB.saveUserSquad(U.email,{squad:U.squad,benchPicks:U.benchPicks,trades:U.trades,lastRound:U.lastRound});
+  }
+}
+function updateUI(){
+  const av=$('hdr-av'),un=$('hdr-uname');
+  if(U.isAdmin&&!U.uid){av.textContent='ZK';un.textContent='Zuke 43';}
+  else if(U.uid){av.textContent=ini(U.name);un.textContent=U.name||'Account';}
+  else{av.textContent='?';un.textContent='Log In';}
+  $('hdr-adm').style.display=U.isAdmin?'block':'none';
+  // Admin + button in pool header
+  const addBtn=$('pool-add-btn');
+  if(addBtn)addBtn.style.display=U.isAdmin?'flex':'none';
+  // Pool login gate
+  const gate=$('pool-gate'),poolList=$('pool-list');
+  const poolCols=document.querySelector('.pool-cols');
+  const poolFilters=$('pool-schools');
+  const poolPos=$('pool-pos-row');
+  const poolSearch=document.querySelector('.pool-search-row');
+  const showPool=U.uid||U.isAdmin;
+  if(gate){gate.style.display=showPool?'none':'flex';}
+  if(poolList)poolList.style.display=showPool?'':'none';
+  if(poolCols)poolCols.style.display=showPool?'':'none';
+  if(poolFilters)poolFilters.style.display=showPool?'':'none';
+  if(poolSearch)poolSearch.style.display=showPool?'':'none';
+}
+function openAdmin(){$('adm-ov').classList.remove('off');document.body.style.overflow='hidden';aTab('pl',null);}
+function closeAdmin(){$('adm-ov').classList.add('off');document.body.style.overflow='';}
+async function reactivateAllCodes(){
+  const res=$('reactivate-result');
+  res.style.display='block';
+  res.style.background='#fff8e1';
+  res.style.color='#555';
+  res.textContent='Fetching all codes from database...';
+
+  if(!window.FB){res.textContent='Supabase not available.';return;}
+  const URL='https://ocouznquuoqqjbpboued.supabase.co/rest/v1';
+  const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9jb3V6bnF1dW9xcWpicGJvdWVkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc4MDg4NzUsImV4cCI6MjA5MzM4NDg3NX0.dQRSzFwqCdsaRK87Si8X7WD1U9OJTMRmzdqYBZ3gqjs';
+  const H={'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY};
+
+  try{
+    // Fetch all paycode rows
+    const r=await fetch(URL+'/gps_shared?key=like.paycode_*&select=key,value',{headers:H});
+    const rows=await r.json();
+    if(!Array.isArray(rows)||!rows.length){
+      res.style.background='#fff8e1';
+      res.textContent='No codes found in database.';
+      return;
+    }
+    let fixed=0;
+    for(const row of rows){
+      if(!row.value) continue;
+      // Remove the used flag entirely and save back
+      const newVal={...row.value};
+      delete newVal.used;
+      await fetch(URL+'/gps_shared',{
+        method:'POST',
+        headers:{...H,'Prefer':'resolution=merge-duplicates'},
+        body:JSON.stringify({key:row.key,value:newVal,updated_at:new Date().toISOString()})
+      });
+      fixed++;
+    }
+    res.style.background='#e8f5e9';
+    res.style.color='#2e7d32';
+    res.textContent='✓ Reactivated '+fixed+' code'+(fixed!==1?'s':'')+' — all old codes will now work again.';
+    toast('✓ '+fixed+' codes reactivated');
+  }catch(e){
+    res.style.background='#ffebee';
+    res.style.color='#c62828';
+    res.textContent='Error: '+e.message;
+  }
+}
+
+async function adminIssueCode(){
+  const email=($('pay-email').value||'').trim().toLowerCase();
+  if(!email||!/^[^@]+@[^@]+\.[^@]+$/.test(email)){toast('Enter a valid email','err');return;}
+  const res=$('pay-result');
+  res.style.display='none';
+  let code=null;
+  if(window.FB&&window.FB.issuePayCode){
+    code=await window.FB.issuePayCode(email);
+  } else {
+    // Fallback: store in localStorage
+    code='GPS'+Math.random().toString(36).slice(2,6).toUpperCase()+Math.floor(Math.random()*900+100);
+    const k='paycode_'+email.replace(/[^a-z0-9]/gi,'_');
+    localStorage.setItem('gpsfantasy_'+k,JSON.stringify({code,email,ts:Date.now()}));
+  }
+  if(!code){toast('Failed to generate code','err');return;}
+  res.style.display='block';
+  res.innerHTML=
+    '<div style="font-weight:700;color:#2e7d32;margin-bottom:10px;font-size:13px">&#10003; Code generated for '+email+'</div>'
+    +'<div style="background:#fff;border:2px solid #00e054;border-radius:6px;padding:14px;text-align:center;margin-bottom:10px">'
+    +'<div style="font-size:10px;color:#888;letter-spacing:1px;margin-bottom:6px;text-transform:uppercase">Access Code</div>'
+    +'<div style="font-family:monospace;font-size:30px;letter-spacing:6px;color:#111;font-weight:900">'+code+'</div>'
+    +'</div>'
+    +'<div style="font-size:11px;color:#666;margin-bottom:8px">&#128241; Text or email this code to the player — they enter it on the login screen.</div>'
+    +'<div style="font-size:10px;color:#aaa">Permanent code — tied to this email. Can be used anytime to log back in.</div>';
+  $('pay-email').value='';
+  toast('Code ready: '+code);
+}
+
+
+/* ══════════ DEFAULT PLAYERS SEED ══════════ */
+const DEFAULT_PLAYERS=[
+  // ── RIVERVIEW ──
+  {num:1, name:'James Hannaford',   school:'Riverview',   position:'Loosehead Prop',   status:'Available', price:465000},
+  {num:2, name:'George Wormwell',   school:'Riverview',   position:'Hooker',           status:'Available', price:430000},
+  {num:3, name:'Seb Conna',         school:'Riverview',   position:'Tighthead Prop',   status:'Available', price:440000},
+  {num:4, name:'Hunter Reich',      school:'Riverview',   position:'Lock',             status:'Available', price:650000},
+  {num:5, name:'Tomma Tancred',     school:'Riverview',   position:'Lock',             status:'Available', price:505000},
+  {num:6, name:'Sam Bull',          school:'Riverview',   position:'Blindside Flanker',status:'Available', price:445000},
+  {num:7, name:'Isaac Perkins',     school:'Riverview',   position:'Number 8',         status:'Available', price:720000},
+  {num:8, name:'Tom Symons',        school:'Riverview',   position:'Openside Flanker', status:'Available', price:490000},
+  {num:9, name:'Hugh Gacitua',      school:'Riverview',   position:'Scrumhalf',        status:'Available', price:510000},
+  {num:10,name:'Billy Bowen',       school:'Riverview',   position:'Flyhalf',          status:'Available', price:500000},
+  {num:11,name:'Ned Atrill',        school:'Riverview',   position:'Left Wing',        status:'Available', price:550000},
+  {num:12,name:'Archie Hartman',    school:'Riverview',   position:'Inside Centre',    status:'Available', price:570000},
+  {num:13,name:'Taj Scarr',         school:'Riverview',   position:'Outside Centre',   status:'Available', price:705000},
+  {num:14,name:'Oliver Burgess',    school:'Riverview',   position:'Right Wing',       status:'Available', price:425000},
+  {num:15,name:'Jack Plamondon',    school:'Riverview',   position:'Fullback',         status:'Available', price:715000},
+  // ── KINGS ──
+  {num:16,name:'Will Taylor',       school:'Kings',       position:'Flyhalf',          status:'Available', price:730000},
+  {num:17,name:'Talen Risati',      school:'Kings',       position:'Fullback',         status:'Available', price:750000},
+  {num:18,name:'Oliver Smith',      school:'Kings',       position:'Hooker',           status:'Available', price:615000},
+  {num:19,name:'Hasani Bloomfield', school:'Kings',       position:'Tighthead Prop',   status:'Available', price:645000},
+  {num:20,name:'Toby Davies',       school:'Kings',       position:'Number 8',         status:'Available', price:660000},
+  {num:21,name:'Hamish Matthews',   school:'Kings',       position:'Loosehead Prop',   status:'Available', price:550000},
+  {num:22,name:'Levi Strong',       school:'Kings',       position:'Outside Centre',   status:'Available', price:615000},
+  {num:23,name:'Lachlan Kable',     school:'Kings',       position:'Openside Flanker', status:'Available', price:485000},
+  {num:24,name:"Charlie O'loughlin",school:'Kings',       position:'Scrumhalf',        status:'Available', price:430000},
+  {num:25,name:'Levi Perrett',      school:'Kings',       position:'Flyhalf',          status:'Available', price:480000},
+  {num:26,name:'Anwar El Kurdi',    school:'Kings',       position:'Left Wing',        status:'Available', price:425000},
+  {num:27,name:'Nick Platis',       school:'Kings',       position:'Inside Centre',    status:'Available', price:560000},
+  {num:28,name:'Edward Morrison',   school:'Kings',       position:'Right Wing',       status:'Available', price:430000},
+  {num:29,name:'Callum Kane',       school:'Kings',       position:'Lock',             status:'Available', price:440000},
+  {num:30,name:'Connor Durbridge',  school:'Kings',       position:'Lock',             status:'Available', price:470000},
+  {num:31,name:'Hugo Brasher',      school:'Kings',       position:'Blindside Flanker',status:'Available', price:435000},
+  // ── SCOTS ──
+  {num:32,name:'Asher Chapman',     school:'Scots',       position:'Fullback',         status:'Available', price:710000},
+  {num:33,name:'Ashton Large',      school:'Scots',       position:'Inside Centre',    status:'Available', price:705000},
+  {num:34,name:'Oscar Tremlett',    school:'Scots',       position:'Outside Centre',   status:'Available', price:675000},
+  {num:35,name:'Hamish Bull',       school:'Scots',       position:'Lock',             status:'Available', price:630000},
+  {num:36,name:'Declan Kenna',      school:'Scots',       position:'Loosehead Prop',   status:'Available', price:450000},
+  {num:37,name:'Harry Jenkins',     school:'Scots',       position:'Hooker',           status:'Available', price:465000},
+  {num:38,name:'Tom Hill',          school:'Scots',       position:'Tighthead Prop',   status:'Available', price:440000},
+  {num:39,name:'Ned Siemsen',       school:'Scots',       position:'Lock',             status:'Available', price:455000},
+  {num:40,name:'Jackson Rodwell',   school:'Scots',       position:'Blindside Flanker',status:'Available', price:505000},
+  {num:41,name:'Ryker Smith',       school:'Scots',       position:'Openside Flanker', status:'Available', price:530000},
+  {num:42,name:'Daniel Ibrahim',    school:'Scots',       position:'Number 8',         status:'Available', price:540000},
+  {num:43,name:'Jock Kater',        school:'Scots',       position:'Scrumhalf',        status:'Available', price:535000},
+  {num:44,name:'Sonny Patane',      school:'Scots',       position:'Flyhalf',          status:'Available', price:645000},
+  {num:45,name:'Anthony Mailangi',  school:'Scots',       position:'Left Wing',        status:'Available', price:430000},
+  {num:46,name:'Ben Wright',        school:'Scots',       position:'Right Wing',       status:'Available', price:445000},
+  // ── ST JOSEPHS ──
+  {num:47,name:'Finn Hannon',       school:'St Josephs',  position:'Flyhalf',          status:'Injured',   price:735000},
+  {num:48,name:'Julian Minto',      school:'St Josephs',  position:'Outside Centre',   status:'Available', price:650000},
+  {num:49,name:'Finn Leary',        school:'St Josephs',  position:'Lock',             status:'Available', price:545000},
+  {num:50,name:'Bryn Whittaker',    school:'St Josephs',  position:'Hooker',           status:'Available', price:580000},
+  {num:51,name:'Charles Hicks',     school:'St Josephs',  position:'Tighthead Prop',   status:'Available', price:475000},
+  {num:52,name:'Angus Littler',     school:'St Josephs',  position:'Loosehead Prop',   status:'Available', price:460000},
+  {num:53,name:'Noah Chrara',       school:'St Josephs',  position:'Lock',             status:'Available', price:455000},
+  {num:54,name:'Sam Jones',         school:'St Josephs',  position:'Blindside Flanker',status:'Available', price:535000},
+  {num:55,name:'Doug Raper',        school:'St Josephs',  position:'Blindside Flanker',status:'Available', price:580000},
+  {num:56,name:'Harry Adamo',       school:'St Josephs',  position:'Number 8',         status:'Available', price:630000},
+  {num:57,name:'Lachlan Wallace',   school:'St Josephs',  position:'Scrumhalf',        status:'Available', price:550000},
+  {num:58,name:'Riley Bourne',      school:'St Josephs',  position:'Left Wing',        status:'Available', price:550000},
+  {num:59,name:'Sam Jorgensen',     school:'St Josephs',  position:'Inside Centre',    status:'Available', price:615000},
+  {num:60,name:'Eddie Garcia-Wood', school:'St Josephs',  position:'Outside Centre',   status:'Available', price:640000},
+  {num:61,name:'Henry Gardiner',    school:'St Josephs',  position:'Right Wing',       status:'Available', price:485000},
+  {num:62,name:'Henry Troy',        school:'St Josephs',  position:'Fullback',         status:'Available', price:585000},
+  // ── SHORE ──
+  {num:63,name:'Nick Wendt',        school:'Shore',       position:'Inside Centre',    status:'Available', price:665000},
+  {num:64,name:'Noah Quayle',       school:'Shore',       position:'Right Wing',       status:'Available', price:490000},
+  {num:65,name:'Will Powell',       school:'Shore',       position:'Right Wing',       status:'Available', price:515000},
+  {num:66,name:'Luke Maclennan',    school:'Shore',       position:'Flyhalf',          status:'Available', price:510000},
+  {num:67,name:'Tim Leahy',         school:'Shore',       position:'Number 8',         status:'Available', price:550000},
+  {num:68,name:'Tully Robertson',   school:'Shore',       position:'Loosehead Prop',   status:'Available', price:450000},
+  {num:69,name:'Jeremy Bremner',    school:'Shore',       position:'Outside Centre',   status:'Available', price:615000},
+  {num:70,name:'Henry Baxter',      school:'Shore',       position:'Hooker',           status:'Available', price:590000},
+  {num:71,name:'Lawson Armstrong',  school:'Shore',       position:'Tighthead Prop',   status:'Available', price:505000},
+  {num:72,name:'Liam Sidwell',      school:'Shore',       position:'Lock',             status:'Available', price:495000},
+  {num:73,name:'Harvey Joyce',      school:'Shore',       position:'Lock',             status:'Available', price:535000},
+  {num:74,name:'Lachie Longes',     school:'Shore',       position:'Blindside Flanker',status:'Available', price:540000},
+  {num:75,name:'Darcy Squire',      school:'Shore',       position:'Openside Flanker', status:'Available', price:585000},
+  {num:76,name:'Stirling Strachan', school:'Shore',       position:'Scrumhalf',        status:'Available', price:600000},
+  {num:77,name:'Nate Martin',       school:'Shore',       position:'Left Wing',        status:'Available', price:440000},
+  {num:78,name:'Charlie Burey',     school:'Shore',       position:'Fullback',         status:'Available', price:570000},
+  // ── NEWINGTON ──
+  {num:79,name:'Iliyaz Viliamu',    school:'Newington',   position:'Loosehead Prop',   status:'Available', price:570000},
+  {num:80,name:'Isaiah Sheck',      school:'Newington',   position:'Tighthead Prop',   status:'Available', price:585000},
+  {num:81,name:'JJ King',           school:'Newington',   position:'Fullback',         status:'Available', price:680000},
+  // ── SCOTS (added) ──
+  {num:82,name:'Agepestos Lote-Felo',school:'Scots',      position:'Number 8',         status:'Available', price:465000},
+  {num:83,name:'Xavier Le Lievre',  school:'Scots',       position:'Scrumhalf',        status:'Available', price:455000},
+  // ── NEWINGTON (added) ──
+  {num:84,name:'Anakin Richardson', school:'Newington',   position:'Hooker',           status:'Available', price:575000},
+  {num:85,name:'Kupu Manufetoa',    school:'Newington',   position:'Lock',             status:'Available', price:430000},
+  {num:86,name:'Lucas Broderick',   school:'Newington',   position:'Lock',             status:'Available', price:405000},
+  {num:87,name:'Reid McLeery',      school:'Newington',   position:'Blindside Flanker',status:'Available', price:400000},
+  {num:88,name:'Riley Buda',        school:'Newington',   position:'Openside Flanker', status:'Available', price:515000},
+  {num:89,name:'Hunter Hall',       school:'Newington',   position:'Number 8',         status:'Available', price:410000},
+  {num:90,name:'Harry Whittaker',   school:'Newington',   position:'Scrumhalf',        status:'Available', price:540000},
+  {num:91,name:'Kden Carter',       school:'Newington',   position:'Flyhalf',          status:'Available', price:660000},
+  {num:92,name:'Timoci Nagsua',     school:'Newington',   position:'Left Wing',        status:'Available', price:420000},
+  {num:93,name:'Cooper Moore',      school:'Newington',   position:'Inside Centre',    status:'Available', price:460000},
+  {num:94,name:'Ash Graham',        school:'Newington',   position:'Right Wing',       status:'Available', price:400000},
+  {num:95,name:'Jayden Best',       school:'Newington',   position:'Fullback',         status:'Available', price:430000},
+  // ── ST JOSEPHS (added) ──
+  {num:96,name:'Ben Barreto',       school:'St Josephs',  position:'Tighthead Prop',   status:'Available', price:490000},
+  {num:97,name:'Noah Chikara',      school:'St Josephs',  position:'Lock',             status:'Available', price:430000},
+  {num:98,name:'Henry Campbell',    school:'St Josephs',  position:'Lock',             status:'Available', price:415000},
+  // ── KINGS (added) ──
+  {num:99,name:'Rurai Basten',      school:'Kings',       position:'Lock',             status:'Available', price:405000},
+  {num:100,name:'Duke Milward',     school:'Kings',       position:'Lock',             status:'Available', price:420000},
+  {num:101,name:'Chris Sualii',     school:'Kings',       position:'Inside Centre',    status:'Available', price:465000},
+  {num:102,name:'Thomas Aroyan',    school:'Kings',       position:'Fullback',         status:'Available', price:410000},
+  // ── SHORE (added) ──
+  {num:103,name:'Tom Green',        school:'Shore',       position:'Loosehead Prop',   status:'Available', price:505000},
+  {num:104,name:'Isaac Kaporowix',  school:'Shore',       position:'Number 8',         status:'Available', price:515000},
+].map((p,i)=>({...p,id:(p.num||i+1)+'_'+p.name.replace(/\s+/g,'_'),pts:0}));
+
+/* ══════════ DATA LOAD ══════════ */
+function loadAll(){
+  const sc=lv('cfg');if(sc)Object.assign(S.cfg,sc);
+  S.cfg.bench=4; // Always enforce 4-man bench
+  if(!S.cfg.pwd)S.cfg.pwd='admin123';
+  const pp=lv('players');
+  if(pp&&pp.length)S.players=pp;
+  else{S.players=DEFAULT_PLAYERS.slice();sv('players',S.players);}
+  const rr=lv('rules');if(rr)S.rules=rr;
+  const tt=lv('teams');if(tt)S.teams=tt;
+  const ss=lv('scores');if(ss)S.scores=ss;
+  const tl=lv('tradelog');if(tl)S.tradeLog=tl;
+  const lg=lv('leagues');if(lg)S.leagues=lg;else S.leagues=[];
+  U.trades=S.cfg.trades;
+}
+
+/* ══════════ RENDER ALL ══════════ */
+function renderAll(){
+  renderTicker();renderRTabs();renderField();renderBench();renderPool();
+  renderScoring();renderLB();renderTradeDots();updateSB();applyLockoutUI();
+  $('tn-lbl').textContent=U.name?U.name+"'s Team":'My Team';
+}
+
+/* ══════════ TICKER ══════════ */
+function renderTicker(){
+  const matches=[
+    {a:'Joeys',b:'Riverview',sa:28,sb:18,t:'Full Time'},
+    {a:'Shore',b:'Kings',sa:14,sb:42,t:'Full Time'},
+    {a:'Newington',b:'Scots',sa:31,sb:12,t:'Full Time'},
+    {a:'Joeys',b:'Kings',sa:10,sb:28,t:'Full Time'},
+    {a:'Riverview',b:'Newington',sa:29,sb:30,t:'Full Time'},
+    {a:'Shore',b:'Scots',sa:40,sb:32,t:'Full Time'},
+  ];
+  const all=[...matches,...matches];
+  $('ticker-track').innerHTML=all.map(m=>`
+    <div class="ti">
+      <div class="ti-pair"><div class="ti-score">${m.sa}</div><div class="ti-name">${m.a}</div></div>
+      <div class="ti-v">v</div>
+      <div class="ti-pair"><div class="ti-score">${m.sb}</div><div class="ti-name">${m.b}</div></div>
+      <div class="ti-tag">${m.t}</div>
+    </div>`).join('');
+}
+
+/* ══════════ ROUND TABS ══════════ */
+function renderRTabs(){
+  $('rtabs').innerHTML=Array.from({length:8},(_,i)=>
+    `<div class="rt${i+1===S.cfg.round?' on':''}" onclick="S.cfg.round=${i+1};renderRTabs();renderField()">${'Round '+(i+1)}</div>`
+  ).join('');
+}
+
+/* ══════════ FIELD ══════════ */
+const ROWS=[
+  {lbl:'LOOSEHEAD  ·  HOOKER  ·  TIGHTHEAD',count:3,pos:['LHP','HOO','THP']},
+  {lbl:'LOCKS',count:2,pos:['LK','LK']},
+  {lbl:'FLANKERS  ·  NUMBER 8',count:3,pos:['BF','No8','OF']},
+  {lbl:'SCRUMHALF  ·  FLYHALF',count:2,pos:['SH','FH']},
+  {lbl:'WINGS  ·  CENTRES',count:4,pos:['LW','IC','OC','RW']},
+  {lbl:'FULLBACK',count:1,pos:['FB']},
+];
+function renderField(){
+  ensureSquadArrays();
+  let html='';let si=0;
+  ROWS.forEach(row=>{
+    html+=`<div class="prow-wrap"><div class="prow-lbl">${row.lbl}</div><div class="prow">`;
+    for(let i=0;i<row.count;i++){
+      const id=U.starters[si],p=id?gp(id):null,pts=id?S.scores[id]||0:0;
+      const slotLabel=row.pos[Math.min(i,row.pos.length-1)];
+      if(p){
+        html+=`<div class="fslot" onclick="remSt('${id}')"><div class="fcard">
+          <button class="frm" onclick="remSt('${id}');event.stopPropagation()">✕</button>
+          <div class="fj ${jcls(p.school)}">${ini(p.name)}</div>
+          <div class="fname">${p.name.split(' ').slice(-1)[0]}</div>
+          <div class="fprice">${f$(p.price)}</div>
+          ${pts?`<div class="fpts">${pts}pts</div>`:''}
+        </div><div class="fpos">${slotLabel}</div></div>`;
+      }else{
+        html+=`<div class="fslot" onclick="openPool()"><div class="fcard empty">
+          <div class="fempty-plus">+</div>
+          <div class="fempty-lbl">${slotLabel}</div>
+        </div><div class="fpos">${slotLabel}</div></div>`;
+      }
+      si++;
+    }
+    html+=`</div></div>`;
+  });
+  html+=`<div class="bdiv"><div class="bdiv-line"></div><div class="bdiv-txt">Reserves Bench</div><div class="bdiv-line"></div></div>`;
+  const showN=Math.min(4,S.cfg.bench);
+  html+=`<div class="prow">`;
+  for(let i=0;i<showN;i++){
+    const id=U.bench[i],p=id?gp(id):null,sc=U.benchPicks.includes(id);
+    if(p){
+      html+=`<div class="fslot" onclick="remBn('${id}')"><div class="fcard${sc?' bsc':''}">
+        <button class="frm" onclick="remBn('${id}');event.stopPropagation()">✕</button>
+        <div class="fj ${jcls(p.school)}" style="width:26px;height:26px;font-size:9px">${ini(p.name)}</div>
+        <div class="fname">${p.name.split(' ').slice(-1)[0]}</div>
+        <div class="fprice">${f$(p.price)}</div>
+        ${sc?'<div style="font-size:7px;color:#b8860b;font-weight:700">★ SCORING</div>':''}
+      </div><div class="fpos">BENCH</div></div>`;
+    }else{
+      html+=`<div class="fslot" onclick="openPool()"><div class="fcard empty" style="min-height:48px">
+        <div class="fempty-plus" style="font-size:14px">+</div>
+        <div class="fempty-lbl">Bench ${i+1}</div>
+      </div></div>`;
+    }
+  }
+  html+=`</div>`;
+  $('field').innerHTML=html;
+  $('sq-count').textContent=U.squad.length+' / '+(S.cfg.starters+S.cfg.bench);
+  updateSB();renderBench();
+}
+function remSt(id){ensureSquadArrays();const i=U.starters.indexOf(id);if(i!==-1)U.starters[i]=null;U.benchPicks=U.benchPicks.filter(x=>x!==id);syncSquadFromSlots();renderField();renderPool();}
+function remBn(id){ensureSquadArrays();U.bench=U.bench.filter(x=>x!==id);U.benchPicks=U.benchPicks.filter(x=>x!==id);syncSquadFromSlots();renderField();renderPool();}
+function openPool(){$('rsb').style.display='flex';$('pool-srch').focus();}
+
+/* ══════════ BENCH LIST (left sidebar) ══════════ */
+function renderBench(){
+  ensureSquadArrays();
+  const bench=U.bench;
+  const el=$('bench-list');
+  if(!bench.length){el.innerHTML='<div style="padding:22px;text-align:center;color:#bbb;font-size:12px">No bench players yet.<br>Add players from the pool →</div>';return;}
+  el.innerHTML=bench.map(id=>{
+    const p=gp(id);if(!p)return'';
+    const sc=U.benchPicks.includes(id),pts=S.scores[id]||0;
+    return`<div class="bp-item" onclick="toggleBP('${id}')">
+      <div class="bp-dot ${sc?'d-green':'d-grey'}"></div>
+      <div class="bp-av ${jcls(p.school)}">${ini(p.name)}</div>
+      <div class="bp-info">
+        <div class="bp-name">${p.name}</div>
+        <div class="bp-meta">${p.school} · ${p.position.split(' ').pop()}${pts?' · '+pts+'pts':''}</div>
+      </div>
+      <div class="bp-price">${f$(p.price)}</div>
+      <button class="bp-rm" onclick="remBn('${id}');event.stopPropagation()" title="Remove">✕</button>
+    </div>`;
+  }).join('');
+}
+function toggleBP(id){
+  if(U.benchPicks.includes(id)){U.benchPicks=U.benchPicks.filter(x=>x!==id);}
+  else{
+    if(U.benchPicks.length>=S.cfg.benchScore){toast('Max '+S.cfg.benchScore+' bench scorers selected','err');return;}
+    U.benchPicks.push(id);
+  }
+  renderBench();renderField();
+}
+
+/* ══════════ PLAYER POOL ══════════ */
+function setF(f,el){S.filt=f;document.querySelectorAll('.psf').forEach(b=>b.classList.remove('on'));el.classList.add('on');renderPool();}
+function setPF(f,el){S.pfilt=f;document.querySelectorAll('.ppf').forEach(b=>b.classList.remove('on'));el.classList.add('on');renderPool();}
+function sortPool(v){S.sort=v;renderPool();}
+function togglePoolFilters(){const r=$('pool-pos-row');r.style.display=r.style.display==='none'?'flex':'none';}
+function renderPool(){
+  const srch=($('pool-srch').value||'').toLowerCase();
+  let list=[...S.players];
+  if(S.filt!=='all')list=list.filter(p=>p.school===S.filt);
+  if(S.pfilt!=='all')list=list.filter(p=>(p.position||'').includes(S.pfilt));
+  if(srch)list=list.filter(p=>(p.name||'').toLowerCase().includes(srch)||(p.position||'').toLowerCase().includes(srch));
+  list.sort((a,b)=>{
+    if(S.sort==='pd')return b.price-a.price;
+    if(S.sort==='pa')return a.price-b.price;
+    if(S.sort==='pts')return(S.scores[pid(b)]||0)-(S.scores[pid(a)]||0);
+    return(a.name||'').localeCompare(b.name||'');
+  });
+  const el=$('pool-list');
+  if(!list.length){el.innerHTML='<div style="padding:18px;text-align:center;color:#bbb">No players found</div>';return;}
+  el.innerHTML=list.map(p=>{
+    ensureSquadArrays();
+    const id=pid(p),inQ=U.starters.includes(id)||U.bench.includes(id),pts=S.scores[id]||0;
+    return`<div class="pp-item${inQ?' inq':''}">
+      <div class="pp-dot ${statusDot(p.status)}"></div>
+      <div class="pp-info">
+        <div class="pp-name">${p.name}</div>
+        <div class="pp-meta">${p.school} · ${(p.position||'').split(' ').pop()}${pts?' · '+pts+'pts':''}</div>
+      </div>
+      <div class="pp-pr-wrap">
+        <div class="pp-price">${f$(p.price)}</div>
+        ${pts?`<div class="pp-avg">Avg ${pts}</div>`:''}
+      </div>
+      <button class="pp-add${inQ?' in':''}" onclick="addP('${id}')">${inQ?'✓':'+'}</button>
+    </div>`;
+  }).join('');
+}
+// ── POSITION SLOTS: 15 starter slots in field order ──
+// U.starters = array of 15 (null or player id), indexed to match POS_SLOTS
+// U.bench = array of up to S.cfg.bench player ids
+const POS_SLOTS=[
+  'Loosehead Prop','Hooker','Tighthead Prop',         // 0-2
+  'Lock','Lock',                                       // 3-4
+  'Blindside Flanker','Number 8','Openside Flanker',   // 5-6-7
+  'Scrumhalf','Flyhalf',                               // 8-9
+  'Left Wing','Inside Centre','Outside Centre','Right Wing', // 10-13
+  'Fullback'                                           // 14
+];
+// Which positions can go in each slot
+const SLOT_ACCEPTS={
+  'Loosehead Prop':['Loosehead Prop','Utility'],
+  'Hooker':['Hooker','Utility'],
+  'Tighthead Prop':['Tighthead Prop','Utility'],
+  'Lock':['Lock','Utility'],
+  'Blindside Flanker':['Blindside Flanker','Openside Flanker','Number 8','Utility'],
+  'Number 8':['Number 8','Blindside Flanker','Openside Flanker','Utility'],
+  'Openside Flanker':['Openside Flanker','Blindside Flanker','Number 8','Utility'],
+  'Scrumhalf':['Scrumhalf','Utility'],
+  'Flyhalf':['Flyhalf','Utility'],
+  'Left Wing':['Left Wing','Right Wing','Utility'],
+  'Inside Centre':['Inside Centre','Outside Centre','Utility'],
+  'Outside Centre':['Outside Centre','Inside Centre','Utility'],
+  'Right Wing':['Right Wing','Left Wing','Utility'],
+  'Fullback':['Fullback','Utility'],
+};
+function canFillSlot(playerPos, slotPos){
+  return (SLOT_ACCEPTS[slotPos]||[slotPos]).includes(playerPos);
+}
+// Ensure U has starters/bench arrays (migrate from old flat squad)
+function ensureSquadArrays(){
+  if(!Array.isArray(U.starters)){
+    // Migrate old flat U.squad into slot-keyed structure
+    U.starters = new Array(15).fill(null);
+    U.bench = [];
+    const old = U.squad||[];
+    old.forEach(id=>{
+      const p=gp(id);if(!p)return;
+      const si=findBestSlot(p.position,U.starters);
+      if(si!==-1) U.starters[si]=id;
+      else if(U.bench.length<S.cfg.bench) U.bench.push(id);
+    });
+    // Rebuild U.squad from slots for save compatibility
+    U.squad = U.starters.filter(Boolean).concat(U.bench);
+  }
+  if(!Array.isArray(U.bench)) U.bench=[];
+}
+function findBestSlot(playerPos, starters){
+  // First try exact slot match, then flexible
+  for(let pass=0;pass<2;pass++){
+    for(let i=0;i<POS_SLOTS.length;i++){
+      if(starters[i]) continue; // occupied
+      const slotPos=POS_SLOTS[i];
+      const exact=(pass===0)?(SLOT_ACCEPTS[slotPos]||[])[0]===playerPos:true;
+      if(exact && canFillSlot(playerPos,slotPos)) return i;
+    }
+  }
+  return -1;
+}
+function syncSquadFromSlots(){
+  // Keep U.squad in sync as flat array (starters first, then bench) for save/load compatibility
+  U.squad = U.starters.filter(Boolean).concat(U.bench);
+}
+function addP(id){
+  if(!U.uid){$('auth-ov').classList.remove('off');return;}
+  ensureSquadArrays();
+  // Toggle off if already in squad
+  if(U.starters.includes(id)){
+    U.starters[U.starters.indexOf(id)]=null;
+    syncSquadFromSlots();renderField();renderPool();updateSB();return;
+  }
+  if(U.bench.includes(id)){
+    U.bench=U.bench.filter(x=>x!==id);
+    U.benchPicks=U.benchPicks.filter(x=>x!==id);
+    syncSquadFromSlots();renderField();renderPool();updateSB();return;
+  }
+  const p=gp(id);if(!p)return;
+  // Salary cap check
+  const used=U.squad.reduce((a,x)=>{const q=gp(x);return a+(q?q.price:0);},0);
+  if(used+p.price>S.cfg.cap){toast('Player exceeds salary cap!','err');return;}
+  // Try to place in a starter slot
+  const si=findBestSlot(p.position,U.starters);
+  if(si!==-1){
+    U.starters[si]=id;
+    syncSquadFromSlots();renderField();renderPool();updateSB();return;
+  }
+  // No starter slot — try bench
+  if(U.bench.length<S.cfg.bench){
+    U.bench.push(id);
+    syncSquadFromSlots();renderField();renderPool();updateSB();return;
+  }
+  toast('No '+p.position+' slot available — all matching positions filled','err');
+}
+
+/* ══════════ STATS BAR ══════════ */
+function updateSB(){
+  ensureSquadArrays();
+  const used=U.squad.reduce((a,id)=>{const p=gp(id);return a+(p?p.price:0);},0);
+  const rem=S.cfg.cap-used;
+  let score=0;
+  U.starters.forEach(id=>{if(id)score+=(S.scores[id]||0);});
+  U.benchPicks.forEach(id=>score+=(S.scores[id]||0));
+  $('sb-rs').textContent=score||'—';
+  $('sb-os').textContent=score||'—';
+  const sorted=[...S.teams].sort((a,b)=>b.score-a.score);
+  const myR=sorted.findIndex(t=>t.uid===U.uid)+1;
+  $('sb-rk').textContent=myR?myR+'/'+sorted.length:'—';
+  $('sb-sub').textContent=myR?'#'+myR+' overall':'';
+  $('sb-tr').textContent=U.trades;
+  $('sb-sal').textContent=f$(rem);
+  $('sb-sal').style.color=rem<0?'#d32f2f':rem<S.cfg.cap*0.06?'#e65100':'';
+  $('tr-big').textContent=U.trades;
+}
+
+/* ══════════ SUBMIT SQUAD ══════════ */
+function submitSquad(){
+  if(!U.uid){$('auth-ov').classList.remove('off');return;}
+  if(S.cfg.locked&&!U.isAdmin){toast('🔒 Squads are locked — wait for admin to unlock','err');return;}
+  ensureSquadArrays();
+  const startersFilled=U.starters.filter(Boolean).length;
+  if(startersFilled<S.cfg.starters){toast('Need '+S.cfg.starters+' starters (have '+startersFilled+')','err');return;}
+  if(U.benchPicks.length>S.cfg.benchScore){toast('Select up to '+S.cfg.benchScore+' bench scorers','err');return;}
+  const used=U.squad.reduce((a,id)=>{const p=gp(id);return a+(p?p.price:0);},0);
+  let score=0;
+  U.starters.forEach(id=>{if(id)score+=(S.scores[id]||0);});
+  U.benchPicks.forEach(id=>score+=(S.scores[id]||0));
+  const td={uid:U.uid,name:U.name,email:U.email,squad:U.squad,benchPicks:U.benchPicks,capUsed:used,score,updatedAt:new Date().toISOString()};
+  const ex=S.teams.findIndex(t=>t.uid===U.uid);
+  if(ex>=0)S.teams[ex]=td;else S.teams.push(td);
+  sv('teams',S.teams);saveU();
+  renderLB();toast('Squad saved! ✓');
+}
+
+/* ══════════ LEADERBOARD ══════════ */
+function renderLB(){
+  const s=[...S.teams].sort((a,b)=>b.score-a.score);
+  $('lb-body').innerHTML=s.length?s.map((t,i)=>{
+    const r=i+1,isY=t.uid===U.uid,rc=r===1?'rk1':r===2?'rk2':r===3?'rk3':'';
+    return`<tr class="${isY?'lb-you':''}">
+      <td><span class="rk ${rc}">${r}</span></td>
+      <td>${t.name||'—'}${isY?'<span class="you-badge">YOU</span>':''}</td>
+      <td style="color:#aaa;font-size:11px">${(t.squad||[]).length} players</td>
+      <td>${f$(t.capUsed||0)}</td>
+      <td style="font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:18px;color:#1a6b28">${t.score||0}</td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="5" style="text-align:center;color:#bbb;padding:22px">No submissions yet</td></tr>';
+}
+
+/* ══════════ SCORING ══════════ */
+function renderScoring(){
+  const r=x=>`<div class="sc-row"><span>${x.n}</span><span class="sc-p">${x.p>0?'+'+x.p:x.p} pts</span></div>`;
+  $('sc-atk').innerHTML=S.rules.filter(x=>x.c==='Attacking').map(r).join('');
+  $('sc-def').innerHTML=S.rules.filter(x=>x.c!=='Attacking').map(r).join('');
+}
+
+/* ══════════ TRADE DOTS ══════════ */
+function renderTradeDots(){
+  const used=S.cfg.trades-U.trades;
+  $('tr-dots').innerHTML=Array.from({length:S.cfg.trades},(_,i)=>
+    `<div class="trd ${i<used?'used':'avail'}"></div>`).join('');
+  $('tl-view').innerHTML=(S.tradeLog||[]).slice(0,20).map(t=>`
+    <tr>
+      <td>Rd ${t.round||'?'}</td>
+      <td style="color:#d32f2f">${t.out||'?'}</td>
+      <td style="color:#1a6b28">${t.in||'?'}</td>
+      <td style="font-size:10px;color:#aaa">${t.ts?new Date(t.ts).toLocaleString():'—'}</td>
+    </tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:#bbb;padding:14px">No trades yet</td></tr>';
+}
+
+/* ══════════ VIEWS ══════════ */
+function showV(v,el){
+  document.querySelectorAll('.snl').forEach(b=>b.classList.remove('on'));el.classList.add('on');
+  $('v-team').style.display=v==='team'?'flex':'none';
+  $('v-rankings').classList.toggle('on',v==='rankings');
+  $('v-scoring').classList.toggle('on',v==='scoring');
+  $('v-trades').classList.toggle('on',v==='trades');
+  $('v-leagues').classList.toggle('on',v==='leagues');
+  if(v==='rankings')renderLB();
+  if(v==='trades')renderTradeDots();
+  if(v==='leagues')renderLeagues();
+}
+function togglePanel(id){
+  const el=$(id);el.style.display=el.style.display==='none'?'':'none';
+}
+
+/* ══════════════════════════════════════
+   ADMIN FUNCTIONS
+══════════════════════════════════════ */
+function aTab(t,el){
+  document.querySelectorAll('.ap').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.adm-tab').forEach(b=>b.classList.remove('on'));
+  $('ap-'+t).classList.add('on');if(el)el.classList.add('on');
+  // Scroll body back to top on tab switch
+  const body=document.querySelector('.adm-body');if(body)body.scrollTop=0;
+  if(t==='pl'){renderAP();renderAdmStats();}
+  if(t==='sc')renderAS();
+  if(t==='rl')renderAR();
+  if(t==='tm')renderAT();
+  if(t==='tl')renderATL();
+  if(t==='lg')renderAdmLeagues();
+  if(t==='st'){loadSF();applyLockoutUI();}
+}
+
+/* Admin stats cards */
+function renderAdmStats(){
+  const total=S.players.length;
+  const schools=[...new Set(S.players.map(p=>p.school))].length;
+  const avgPrice=total?Math.round(S.players.reduce((a,p)=>a+p.price,0)/total):0;
+  const injured=S.players.filter(p=>p.status==='Injured').length;
+  $('adm-pl-stats').innerHTML=`
+    <div class="adm-stat-card"><div class="adm-stat-lbl">Total Players</div><div class="adm-stat-val">${total}</div></div>
+    <div class="adm-stat-card"><div class="adm-stat-lbl">Schools</div><div class="adm-stat-val">${schools}</div></div>
+    <div class="adm-stat-card"><div class="adm-stat-lbl">Avg Price</div><div class="adm-stat-val" style="font-size:16px">${f$(avgPrice)}</div></div>
+    <div class="adm-stat-card"><div class="adm-stat-lbl">Unavailable</div><div class="adm-stat-val" style="color:var(--RED)">${injured}</div></div>
+  `;
+}
+
+/* Render Players Table */
+function renderAP(){
+  const srch=($('apl-srch')||{value:''}).value.toLowerCase();
+  const schF=($('apl-sch')||{value:'all'}).value;
+  let list=S.players.map((p,i)=>({...p,_i:i}));
+  if(schF!=='all')list=list.filter(p=>p.school===schF);
+  if(srch)list=list.filter(p=>(p.name||'').toLowerCase().includes(srch));
+  $('apl-body').innerHTML=list.map(p=>`
+    <tr id="pr-${p._i}">
+      <td>${p.num||''}</td>
+      <td><b>${p.name}</b></td>
+      <td><span class="j-badge" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;${schoolColor(p.school)}"></span>${p.school}</td>
+      <td style="font-size:10px;color:#666">${p.position}</td>
+      <td><span class="d-dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${statusColor(p.status)};margin-right:4px"></span>${p.status||'Available'}</td>
+      <td style="font-weight:700">${f$(p.price)}</td>
+      <td style="font-weight:700;color:#1a6b28">${S.scores[pid(p)]||0}</td>
+      <td style="white-space:nowrap">
+        <button class="tb b" style="padding:3px 7px;font-size:10px;margin-right:3px" onclick="editPlayer(${p._i})">Edit</button>
+        <button class="tb r" style="padding:3px 7px;font-size:10px" onclick="delP(${p._i})">Del</button>
+      </td>
+    </tr>`).join('')||'<tr><td colspan="8" style="text-align:center;color:#bbb;padding:12px">No players yet. Add one above.</td></tr>';
+}
+function schoolColor(s){const m={'St Josephs':'background:#b50018','Riverview':'background:#002d80','Shore':'background:#555','Kings':'background:#6e0000','Newington':'background:#003200','Scots':'background:#001060'};return m[s]||'background:#888';}
+function statusColor(s){if(s==='Injured')return '#d32f2f';if(s==='Suspended')return '#f9a825';if(s==='TBC')return '#bbb';return '#00c853';}
+
+/* Edit player inline */
+function editPlayer(i){
+  const p=S.players[i];
+  const row=document.getElementById('pr-'+i);
+  if(!row)return;
+  row.classList.add('edit-row');
+  row.innerHTML=`
+    <td><input class="edit-inp" value="${p.num||''}" id="ep-num"/></td>
+    <td><input class="edit-inp" value="${p.name}" id="ep-name" style="min-width:120px"/></td>
+    <td>
+      <select class="edit-inp" id="ep-sch">
+        ${['St Josephs','Riverview','Shore','Kings','Newington','Scots'].map(s=>`<option${s===p.school?' selected':''}>${s}</option>`).join('')}
+      </select>
+    </td>
+    <td>
+      <select class="edit-inp" id="ep-pos" style="min-width:130px">
+        ${['Loosehead Prop','Hooker','Tighthead Prop','Lock','Blindside Flanker','Openside Flanker','Number 8','Scrumhalf','Flyhalf','Left Wing','Inside Centre','Outside Centre','Right Wing','Fullback','Utility'].map(x=>`<option${x===p.position?' selected':''}>${x}</option>`).join('')}
+      </select>
+    </td>
+    <td>
+      <select class="edit-inp" id="ep-stat">
+        ${['Available','Injured','Suspended','TBC'].map(x=>`<option${x===(p.status||'Available')?' selected':''}>${x}</option>`).join('')}
+      </select>
+    </td>
+    <td><input class="edit-inp" type="number" value="${p.price}" id="ep-price" style="min-width:90px"/></td>
+    <td>${S.scores[pid(p)]||0}</td>
+    <td style="white-space:nowrap">
+      <button class="tb g" style="padding:3px 7px;font-size:10px;margin-right:3px" onclick="saveEdit(${i})">Save</button>
+      <button class="tb gy" style="padding:3px 7px;font-size:10px" onclick="renderAP()">Cancel</button>
+    </td>`;
+}
+function saveEdit(i){
+  const p=S.players[i];
+  const oldPrice=p.price;
+  p.num=parseInt($('ep-num').value)||0;
+  p.name=$('ep-name').value.trim()||p.name;
+  p.school=$('ep-sch').value;
+  p.position=$('ep-pos').value;
+  p.status=$('ep-stat').value;
+  p.price=parseInt($('ep-price').value)||p.price;
+  p.id=p.num+'_'+p.name.replace(/\s+/g,'_');
+  sv('players',S.players);
+  renderAP();renderPool();renderField();renderAdmStats();
+  const diff=p.price-oldPrice;
+  toast('Player updated: '+p.name+(diff?(' · Price '+(diff>0?'+':'')+f$(diff)):''));
+}
+
+/* Add Player */
+function addPlayer(){
+  const p={
+    num:parseInt($('np-num').value)||0,
+    name:$('np-name').value.trim(),
+    school:$('np-sch').value,
+    position:$('np-pos').value,
+    status:$('np-stat').value,
+    price:parseInt($('np-price').value)||0
+  };
+  if(!p.name){toast('Player name required','err');return;}
+  if(!p.price){toast('Price required','err');return;}
+  p.id=p.num+'_'+p.name.replace(/\s+/g,'_');
+  S.players.push(p);
+  sv('players',S.players);
+  renderAP();renderPool();renderAdmStats();
+  ['np-name','np-num','np-price'].forEach(id=>{$(id).value='';});
+  toast('Player added: '+p.name);
+}
+function delP(i){
+  if(!confirm('Delete '+S.players[i].name+'?'))return;
+  S.players.splice(i,1);
+  sv('players',S.players);
+  renderAP();renderPool();renderAdmStats();toast('Player deleted');
+}
+
+/* Bulk price adjust */
+function bulkPrice(){
+  const sch=$('bp-sch').value;
+  const dir=$('bp-dir').value;
+  const amt=parseInt($('bp-amt').value)||0;
+  if(!amt){toast('Enter an amount','err');return;}
+  let count=0;
+  S.players.forEach(p=>{
+    if(sch==='all'||p.school===sch){
+      p.price=Math.max(100000,p.price+(dir==='up'?amt:-amt));
+      count++;
+    }
+  });
+  sv('players',S.players);
+  renderAP();renderPool();renderAdmStats();
+  toast(count+' players '+(dir==='up'?'increased':'decreased')+' by '+f$(amt));
+}
+
+/* Scores */
+function renderAS(){
+  const r=S.cfg.round;
+  $('rd-btns').innerHTML=Array.from({length:8},(_,i)=>
+    `<button class="tb ${i+1===r?'g':'gy'}" onclick="S.cfg.round=${i+1};renderRTabs();renderAS()">Round ${i+1}</button>`).join('');
+  $('score-grid').innerHTML=S.players.map(p=>`
+    <div class="sgi">
+      <div class="sgi-nm">${p.name}</div>
+      <div class="sgi-sc">${p.school} · ${(p.position||'').split(' ').pop()}</div>
+      <input class="sgi-inp" type="number" value="${S.scores[pid(p)]||0}" placeholder="0"
+        data-pid="${pid(p)}" oninput="S.scores[this.dataset.pid]=parseInt(this.value)||0"/>
+    </div>`).join('');
+}
+function saveScores(){
+  sv('scores',S.scores);
+  S.teams.forEach(t=>{
+    let sc=0;
+    (t.squad||[]).slice(0,S.cfg.starters).forEach(id=>sc+=(S.scores[id]||0));
+    (t.benchPicks||[]).forEach(id=>sc+=(S.scores[id]||0));
+    t.score=sc;
+  });
+  sv('teams',S.teams);
+  renderField();renderLB();updateSB();toast('Scores saved & leaderboard updated ✓');
+}
+function advanceRound(){
+  if(!confirm('Advance to Round '+(S.cfg.round+1)+'?'))return;
+  S.cfg.round=Math.min(8,S.cfg.round+1);
+  sv('cfg',S.cfg);
+  renderAll();toast('Round '+S.cfg.round+' started ✓');
+}
+function clearRdScores(){
+  if(!confirm('Clear all scores for this round?'))return;
+  S.scores={};
+  document.querySelectorAll('.sgi-inp').forEach(i=>i.value='0');
+  sv('scores',{});
+  toast('Round scores cleared');
+}
+
+/* Rules */
+function renderAR(){
+  $('rules-list').innerHTML=S.rules.map((r,i)=>`
+    <div style="display:flex;align-items:center;gap:8px;background:#f8f9fa;border:1px solid #eee;border-radius:3px;padding:7px 11px">
+      <span style="flex:1;font-size:12px">${r.n}</span>
+      <span style="font-weight:700;color:#1a6b28;width:44px;text-align:right;font-family:'Roboto Condensed',sans-serif">${r.p>0?'+'+r.p:r.p}pts</span>
+      <span style="font-size:10px;color:#aaa;width:65px">${r.c}</span>
+      <button class="tb r" style="padding:3px 7px;font-size:10px" onclick="delRule(${i})">DEL</button>
+    </div>`).join('');
+}
+function addRule(){
+  const n=$('nr-name').value.trim(),p=parseInt($('nr-pts').value)||0,c=$('nr-cat').value;
+  if(!n){toast('Rule name required','err');return;}
+  S.rules.push({n,p,c});renderAR();
+  $('nr-name').value='';$('nr-pts').value='';
+}
+function delRule(i){S.rules.splice(i,1);renderAR();}
+function saveRules(){
+  sv('rules',S.rules);
+  renderScoring();toast('Rules saved ✓');
+}
+
+/* Teams */
+function renderAT(){
+  const s=[...S.teams].sort((a,b)=>b.score-a.score);
+  $('atm-body').innerHTML=s.map((t,i)=>`
+    <tr>
+      <td>${i+1}</td><td>${t.name||'—'}</td>
+      <td style="font-size:10px;color:#aaa">${t.email||'—'}</td>
+      <td>${f$(t.capUsed||0)}</td>
+      <td style="font-weight:700;color:#1a6b28">${t.score||0}</td>
+      <td><button class="tb r" style="padding:3px 7px;font-size:10px" onclick="delTeam('${t.uid}')">DEL</button></td>
+    </tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:#bbb;padding:12px">No teams yet</td></tr>';
+  $('ov-t').innerHTML=s.map(t=>`<option value="${t.uid}">${t.name||t.email}</option>`).join('');
+}
+function delTeam(uid){
+  if(!confirm('Delete this team?'))return;
+  S.teams=S.teams.filter(t=>t.uid!==uid);
+  sv('teams',S.teams);
+  renderAT();renderLB();toast('Team deleted');
+}
+function applyOv(){
+  const uid=$('ov-t').value,score=parseInt($('ov-s').value)||0;
+  const t=S.teams.find(t=>t.uid===uid);if(!t){toast('Team not found','err');return;}
+  t.score=score;
+  sv('teams',S.teams);
+  renderAT();renderLB();toast('Score override applied ✓');
+}
+function clearAllTeams(){
+  if(!confirm('Delete ALL teams? This cannot be undone!'))return;
+  S.teams=[];sv('teams',[]);
+  renderAT();renderLB();toast('All teams cleared');
+}
+
+/* Trade Log */
+function renderATL(){
+  $('atl-body').innerHTML=(S.tradeLog||[]).slice(0,50).map(t=>`
+    <tr>
+      <td>Rd ${t.round||'?'}</td><td>${t.team||'—'}</td>
+      <td style="color:#d32f2f">${t.out||'?'}</td>
+      <td style="color:#1a6b28">${t.in||'?'}</td>
+      <td style="font-size:10px;color:#aaa">${t.ts?new Date(t.ts).toLocaleString():'—'}</td>
+    </tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:#bbb;padding:12px">No trades yet</td></tr>';
+}
+
+/* Settings */
+function loadSF(){
+  $('st-cap').value=S.cfg.cap;$('st-s').value=S.cfg.starters;
+  $('st-b').value=S.cfg.bench;$('st-bs').value=S.cfg.benchScore;
+  $('st-tr').value=S.cfg.trades;$('st-rd').value=S.cfg.round;
+}
+function saveSettings(){
+  S.cfg.cap=parseInt($('st-cap').value)||8000000;
+  S.cfg.starters=parseInt($('st-s').value)||15;
+  S.cfg.bench=parseInt($('st-b').value)||8;
+  S.cfg.benchScore=parseInt($('st-bs').value)||4;
+  S.cfg.trades=parseInt($('st-tr').value)||3;
+  S.cfg.round=parseInt($('st-rd').value)||1;
+  const np=$('st-pw').value;if(np)S.cfg.pwd=np;
+  sv('cfg',S.cfg);
+  renderAll();toast('Settings saved ✓');
+}
+function resetPlayers(){
+  if(!confirm('Reset ALL players? Cannot be undone!'))return;
+  S.players=[];sv('players',[]);
+  renderAP();renderPool();renderAdmStats();toast('Players reset');
+}
+function clearAllScores(){
+  if(!confirm('Clear ALL scores and reset leaderboard?'))return;
+  S.scores={};S.teams.forEach(t=>t.score=0);
+  sv('scores',{});sv('teams',S.teams);
+  renderField();renderLB();updateSB();toast('All scores cleared');
+}
+
+/* ══════════ QUICK ADD PLAYER (admin, from pool header) ══════════ */
+function openQuickAdd(){
+  if(!U.isAdmin)return;
+  const ov=$('qa-ov');ov.style.display='flex';
+  $('qa-name').focus();
+  $('qa-msg').style.display='none';
+}
+function closeQuickAdd(){$('qa-ov').style.display='none';}
+function quickAddPlayer(){
+  const name=$('qa-name').value.trim();
+  const price=parseInt($('qa-price').value)||0;
+  if(!name){showQAMsg('Player name is required','err');return;}
+  if(!price){showQAMsg('Price is required','err');return;}
+  const p={
+    num:parseInt($('qa-num').value)||0,
+    name,
+    school:$('qa-sch').value,
+    position:$('qa-pos').value,
+    status:$('qa-stat').value,
+    price
+  };
+  p.id=p.num+'_'+p.name.replace(/\s+/g,'_');
+  S.players.push(p);
+  sv('players',S.players);
+  renderPool();renderAdmStats();
+  if(document.getElementById('apl-body'))renderAP();
+  // Reset form
+  ['qa-name','qa-num','qa-price'].forEach(id=>{$(id).value='';});
+  $('qa-pos').selectedIndex=0;$('qa-stat').selectedIndex=0;
+  showQAMsg('✓ '+name+' added to pool!','ok');
+  toast('Player added: '+name+' · '+f$(price));
+}
+function showQAMsg(msg,t){
+  const el=$('qa-msg');el.textContent=msg;el.style.display='block';
+  el.style.background=t==='ok'?'#e8f5e9':'#ffebee';
+  el.style.color=t==='ok'?'#2e7d32':'#c62828';
+}
+
+/* ══════════ LOCKOUT ══════════ */
+function setLockout(locked){
+  S.cfg.locked=locked;
+  sv('cfg',S.cfg);
+  applyLockoutUI();
+  toast(locked?'🔒 Squads locked — users cannot change teams':'🔓 Squads unlocked');
+}
+function applyLockoutUI(){
+  const locked=!!S.cfg.locked;
+  const banner=$('lockout-banner');
+  if(banner){if(locked)banner.classList.add('show');else banner.classList.remove('show');}
+  const ls=$('lock-status');
+  if(ls)ls.textContent=locked?'🔒 Currently LOCKED':'🔓 Currently unlocked';
+  const lb=$('btn-lock'),ub=$('btn-unlock');
+  if(lb)lb.style.opacity=locked?'.4':'1';
+  if(ub)ub.style.opacity=locked?'1':'.4';
+}
+
+/* ══════════ LEAGUES ══════════ */
+// leagues stored in S.leagues: [{id, name, code, ownerUid, ownerName, members:[{uid,name}]}]
+function genLeagueCode(){return 'LG'+Math.random().toString(36).slice(2,5).toUpperCase()+Math.floor(Math.random()*90+10);}
+
+function renderLeagues(){
+  const el=$('leagues-body');if(!el)return;
+  const leagues=S.leagues||[];
+  if(!U.uid&&!U.isAdmin){
+    el.innerHTML='<div style="padding:22px;color:#aaa;font-size:13px">Log in to create or join a league.</div>';return;
+  }
+  // Create league form
+  let html=`<div class="league-card">
+    <h4>➕ Create a League</h4>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <input id="lg-name" placeholder="League name" style="flex:1;min-width:160px;border:1px solid #ddd;padding:7px 10px;border-radius:3px;font-size:12px"/>
+      <button class="tb g" onclick="createLeague()">Create</button>
+    </div>
+  </div>
+  <div class="league-card">
+    <h4>🔑 Join a League</h4>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <input id="lg-code" placeholder="Enter invite code e.g. LG4F2A" style="flex:1;min-width:160px;border:1px solid #ddd;padding:7px 10px;border-radius:3px;font-size:12px;text-transform:uppercase;letter-spacing:2px" oninput="this.value=this.value.toUpperCase()"/>
+      <button class="tb b" onclick="joinLeague()">Join</button>
+    </div>
+  </div>`;
+  // User's leagues
+  const myLeagues=leagues.filter(l=>l.ownerUid===U.uid||(l.members||[]).some(m=>m.uid===U.uid));
+  if(myLeagues.length){
+    myLeagues.forEach(l=>{
+      const isOwner=l.ownerUid===U.uid;
+      const members=l.members||[];
+      const memberScores=members.map(m=>{
+        const team=S.teams.find(t=>t.uid===m.uid);
+        return {name:m.name,score:team?team.score:0,uid:m.uid};
+      }).sort((a,b)=>b.score-a.score);
+      html+=`<div class="league-card">
+        <h4>${l.name}<span class="league-badge${isOwner?' owner':''}">
+          ${isOwner?'OWNER':'MEMBER'}</span>
+        </h4>
+        <div style="font-size:11px;color:#888;margin-top:3px;margin-bottom:10px">
+          Invite code: <strong style="font-family:monospace;letter-spacing:2px;color:#333">${l.code}</strong>
+          &nbsp;·&nbsp; ${members.length} member${members.length!==1?'s':''}
+        </div>
+        <table class="lg-lb-tbl">
+          <thead><tr><th>#</th><th>Manager</th><th>Points</th></tr></thead>
+          <tbody>
+          ${memberScores.map((m,i)=>`
+            <tr class="${m.uid===U.uid?'lg-lb-you':''}">
+              <td><span class="rk ${i===0?'rk1':i===1?'rk2':i===2?'rk3':''}">${i+1}</span></td>
+              <td>${m.name}${m.uid===U.uid?'<span class="you-badge">YOU</span>':''}</td>
+              <td style="font-family:\'Roboto Condensed\',sans-serif;font-weight:900;font-size:16px;color:#1a6b28">${m.score||0}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        ${isOwner?`<button class="tb r" style="margin-top:10px;font-size:10px" onclick="deleteLeague('${l.id}')">Delete League</button>`:''}
+        <button class="tb gy" style="margin-top:10px;font-size:10px;margin-left:${isOwner?'6':'0'}px" onclick="leaveLeague('${l.id}')">Leave</button>
+      </div>`;
+    });
+  } else {
+    html+='<div style="padding:10px 0;color:#aaa;font-size:12px">You haven\'t joined any leagues yet. Create one or enter an invite code above.</div>';
+  }
+  el.innerHTML=html;
+}
+
+function createLeague(){
+  if(!U.uid){toast('Log in first','err');return;}
+  const name=($('lg-name').value||'').trim();
+  if(!name){toast('Enter a league name','err');return;}
+  if(!S.leagues)S.leagues=[];
+  const league={id:'lg_'+Date.now(),name,code:genLeagueCode(),ownerUid:U.uid,ownerName:U.name,members:[{uid:U.uid,name:U.name}]};
+  S.leagues.push(league);
+  sv('leagues',S.leagues);
+  $('lg-name').value='';
+  toast('League "'+name+'" created! Code: '+league.code);
+  renderLeagues();renderAdmLeagues();
+}
+
+function joinLeague(){
+  if(!U.uid){toast('Log in first','err');return;}
+  const code=($('lg-code').value||'').trim().toUpperCase();
+  if(!code){toast('Enter an invite code','err');return;}
+  if(!S.leagues)S.leagues=[];
+  const league=S.leagues.find(l=>l.code===code);
+  if(!league){toast('League not found — check the code','err');return;}
+  if((league.members||[]).some(m=>m.uid===U.uid)){toast('Already in this league','err');return;}
+  if(!league.members)league.members=[];
+  league.members.push({uid:U.uid,name:U.name});
+  sv('leagues',S.leagues);
+  $('lg-code').value='';
+  toast('Joined "'+league.name+'"! 🏟');
+  renderLeagues();renderAdmLeagues();
+}
+
+function leaveLeague(id){
+  if(!S.leagues)return;
+  const league=S.leagues.find(l=>l.id===id);
+  if(!league)return;
+  if(league.ownerUid===U.uid){toast('You own this league — delete it instead','err');return;}
+  league.members=league.members.filter(m=>m.uid!==U.uid);
+  sv('leagues',S.leagues);
+  toast('Left league');renderLeagues();renderAdmLeagues();
+}
+
+function deleteLeague(id){
+  if(!confirm('Delete this league?'))return;
+  S.leagues=(S.leagues||[]).filter(l=>l.id!==id);
+  sv('leagues',S.leagues);
+  toast('League deleted');renderLeagues();renderAdmLeagues();
+}
+
+function renderAdmLeagues(){
+  const el=$('adm-leagues-list');if(!el)return;
+  const leagues=S.leagues||[];
+  if(!leagues.length){el.innerHTML='<div style="color:#bbb;font-size:12px">No leagues yet.</div>';return;}
+  el.innerHTML=leagues.map(l=>`
+    <div style="background:#f8f9fa;border:1px solid #eee;border-radius:3px;padding:9px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="flex:1;min-width:140px">
+        <div style="font-weight:700;font-size:12px">${l.name}</div>
+        <div style="font-size:10px;color:#888">Code: <strong>${l.code}</strong> · Owner: ${l.ownerName||'—'} · ${(l.members||[]).length} members</div>
+      </div>
+      <button class="tb r" style="padding:3px 8px;font-size:10px" onclick="deleteLeague('${l.id}')">Delete</button>
+    </div>`).join('');
+}
+
+/* ══════════ INIT ══════════ */
+async function init(){
+  try{
+    loadAll();
+
+    // ── Auto-restore session if user previously logged in ──
+    const savedSession = localStorage.getItem('gpsfantasy_session');
+    if(savedSession){
+      try{
+        const sess = JSON.parse(savedSession);
+        if(sess && sess.email){
+          // Load their account from Supabase / localStorage
+          let account = null;
+          if(window.FB && window.FB.loadUserAccount){
+            account = await window.FB.loadUserAccount(sess.email);
+          }
+          if(!account){
+            const us = lv('users')||{};
+            account = us[sess.email] ? {...us[sess.email], email:sess.email} : null;
+          }
+          if(account){
+            Object.assign(U,{
+              uid:sess.email, email:sess.email,
+              name:account.name||sess.name,
+              squad:account.squad||[],
+              starters:null, bench:null,
+              benchPicks:account.bench_picks||account.benchPicks||[],
+              trades:account.trades??S.cfg.trades,
+              lastRound:account.last_round||account.lastRound||0
+            });
+          } else {
+            // Account not found, remove stale session
+            localStorage.removeItem('gpsfantasy_session');
+          }
+        }
+      }catch(e){ console.warn('Session restore failed',e); localStorage.removeItem('gpsfantasy_session'); }
+    }
+
+    updateUI();renderAll();
+    // Hydrate from Supabase (if available) — pulls any admin changes made anywhere
+    if(window.FB&&window.FB.bootstrap){
+      try{await window.FB.bootstrap(S,DEFAULT_PLAYERS);}catch(e){console.warn('Supabase hydrate failed, using local cache',e);}
+    }
+  }catch(err){console.error('Init error:',err);}
+  setTimeout(()=>$('ldr').classList.add('off'),700);
+}
+// Defer so window.FB (module script below) has a chance to register before we call it.
+setTimeout(init,0);
+
+/* ══════════ MOBILE NAV ══════════ */
+function isMobile(){ return window.innerWidth <= 768; }
+
+function mobNav(tab){
+  if(!isMobile()) return;
+  // Update bottom nav buttons
+  document.querySelectorAll('.mob-nav-btn').forEach(b=>b.classList.remove('on'));
+  const btn = document.getElementById('mbn-'+tab);
+  if(btn) btn.classList.add('on');
+
+  if(tab === 'pool'){
+    // Toggle pool sidebar as bottom sheet
+    const rsb = document.getElementById('rsb');
+    const isOpen = rsb.classList.contains('mob-open');
+    if(isOpen){
+      rsb.classList.remove('mob-open');
+      rsb.style.display='none';
+      document.getElementById('mbn-team').classList.add('on');
+      btn.classList.remove('on');
+    } else {
+      rsb.style.display='flex';
+      rsb.classList.add('mob-open');
+    }
+    return;
+  }
+
+  // Close pool if open
+  const rsb = document.getElementById('rsb');
+  rsb.classList.remove('mob-open');
+  rsb.style.display='none';
+
+  // Show correct view
+  if(tab === 'team'){
+    showV('team', document.querySelector('.snl'));
+  } else {
+    const snls = document.querySelectorAll('.snl');
+    const map = {rankings:1, trades:1, scoring:3};
+    // find matching snl and click it
+    snls.forEach(s=>{
+      if(s.textContent.toLowerCase().includes(tab)){
+        showV(tab, s);
+      }
+    });
+  }
+}
+
+function initMobile(){
+  if(!isMobile()) return;
+  // Show mobile bottom nav
+  document.getElementById('mob-nav').style.display='flex';
+  // Hide desktop sub-nav (keep it for desktop)
+  document.getElementById('snav').style.display='none';
+}
+
+window.addEventListener('resize', ()=>{
+  if(isMobile()){
+    document.getElementById('mob-nav').style.display='flex';
+    document.getElementById('snav').style.display='none';
+  } else {
+    document.getElementById('mob-nav').style.display='none';
+    document.getElementById('snav').style.display='flex';
+    // Restore pool sidebar on desktop
+    const rsb=document.getElementById('rsb');
+    rsb.style.display='';
+    rsb.classList.remove('mob-open');
+  }
+});
+setTimeout(initMobile, 100);
+</script>
+
+<!-- ════════ SUPABASE — CLOUD SYNC (shared across all users) ════════ -->
+<script>
+(function(){
+  const URL  = 'https://ocouznquuoqqjbpboued.supabase.co/rest/v1';
+  const KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9jb3V6bnF1dW9xcWpicGJvdWVkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc4MDg4NzUsImV4cCI6MjA5MzM4NDg3NX0.dQRSzFwqCdsaRK87Si8X7WD1U9OJTMRmzdqYBZ3gqjs';
+  const ADMIN_KEYS = ['players','cfg','rules','scores','tradeLog','leagues'];
+
+  const H = {
+    'Content-Type':'application/json',
+    'apikey': KEY,
+    'Authorization':'Bearer '+KEY
+  };
+
+  // ── Write admin data to Supabase (debounced 400ms) ──
+  const _q={}, _t={};
+  // Track timestamps of keys this device wrote, so the poll doesn't overwrite our own changes
+  const _myWrites={};
+  function setKey(key, value){
+    if(!ADMIN_KEYS.includes(key)) return;
+    _q[key]=value;
+    clearTimeout(_t[key]);
+    _t[key]=setTimeout(async()=>{
+      const v=_q[key]; delete _q[key];
+      const ts=new Date().toISOString();
+      try{
+        const r = await fetch(URL+'/gps_shared', {
+          method:'POST',
+          headers:{...H,'Prefer':'resolution=merge-duplicates'},
+          body:JSON.stringify({key, value:v, updated_at:ts})
+        });
+        if(!r.ok){ const t=await r.text(); console.error('Supabase write error',r.status,t); }
+        else{
+          console.log('Supabase write OK:',key);
+          // Record the timestamp we wrote so the poll knows to skip it
+          _myWrites[key]=ts;
+        }
+      }catch(e){ console.error('Supabase write failed:',key,e); }
+    },400);
+  }
+
+  // ── Save user squad privately ──
+  async function saveUserSquad(email, data){
+    try{
+      const r=await fetch(URL+'/gps_users', {
+        method:'POST',
+        headers:{...H,'Prefer':'resolution=merge-duplicates'},
+        body:JSON.stringify({email, squad:data.squad||[], bench_picks:data.benchPicks||[], trades:data.trades??3, last_round:data.lastRound||0, updated_at:new Date().toISOString()})
+      });
+      if(!r.ok) console.error('saveUserSquad error',r.status,await r.text());
+    }catch(e){ console.error('saveUserSquad failed',e); }
+  }
+
+  // ── Load user squad ──
+  async function loadUserSquad(email){
+    try{
+      const r=await fetch(URL+'/gps_users?email=eq.'+encodeURIComponent(email)+'&select=squad,bench_picks,trades,last_round',{headers:H});
+      const rows=await r.json();
+      if(rows&&rows.length){ const d=rows[0]; return {squad:d.squad||[],benchPicks:d.bench_picks||[],trades:d.trades??3,lastRound:d.last_round||0}; }
+    }catch(e){ console.warn('loadUserSquad failed',e); }
+    return null;
+  }
+
+  // ── Save full user account ──
+  async function saveUserAccount(email, data){
+    try{
+      const r=await fetch(URL+'/gps_users', {
+        method:'POST',
+        headers:{...H,'Prefer':'resolution=merge-duplicates'},
+        body:JSON.stringify({email, name:data.name, pwd:data.pwd, paid:data.paid||false, session_token:data.sessionToken||null, squad:[], bench_picks:[], trades:data.trades??3, last_round:0, updated_at:new Date().toISOString()})
+      });
+      if(!r.ok) console.error('saveUserAccount error',r.status,await r.text());
+    }catch(e){ console.error('saveUserAccount failed',e); }
+  }
+
+  // ── Load user account ──
+  async function loadUserAccount(email){
+    try{
+      const r=await fetch(URL+'/gps_users?email=eq.'+encodeURIComponent(email)+'&select=*',{headers:H});
+      const rows=await r.json();
+      return rows&&rows.length?rows[0]:null;
+    }catch(e){ console.warn('loadUserAccount failed',e); return null; }
+  }
+
+  // ── Update session token ──
+  async function updateSessionToken(email, token){
+    try{
+      await fetch(URL+'/gps_users?email=eq.'+encodeURIComponent(email),{
+        method:'PATCH', headers:H,
+        body:JSON.stringify({session_token:token, updated_at:new Date().toISOString()})
+      });
+    }catch(e){}
+  }
+
+  // ── Bootstrap: load all shared data, seed if empty, then poll every 5s ──
+  async function bootstrap(S, DEFAULT_PLAYERS){
+    console.log('Supabase bootstrap starting...');
+    let initialTimestamps = {};
+
+    try{
+      const r=await fetch(URL+'/gps_shared?select=key,value,updated_at',{headers:H});
+      if(!r.ok){ console.error('Bootstrap fetch failed',r.status,await r.text()); }
+      else{
+        const rows=await r.json();
+        console.log('Supabase rows loaded:',rows.length);
+        if(Array.isArray(rows)){
+          rows.forEach(row=>{
+            if(row.key&&row.value!=null){
+              initialTimestamps[row.key]=row.updated_at;
+              window.applyRemoteUpdate(row.key,row.value,false);
+            }
+          });
+          // Seed ALL admin keys to Supabase if table is empty
+          if(!rows.length){
+            console.log('Seeding Supabase with local data...');
+            const toSeed = ADMIN_KEYS.map(k=>({
+              key:k,
+              value: k==='players'?DEFAULT_PLAYERS:(S[k]||null),
+              updated_at:new Date().toISOString()
+            })).filter(x=>x.value!=null);
+            for(const item of toSeed){
+              const wr=await fetch(URL+'/gps_shared',{
+                method:'POST',
+                headers:{...H,'Prefer':'resolution=merge-duplicates'},
+                body:JSON.stringify(item)
+              });
+              console.log('Seeded',item.key, wr.ok?'OK':await wr.text());
+              initialTimestamps[item.key]=item.updated_at;
+            }
+          }
+        }
+      }
+    }catch(e){ console.warn('Bootstrap error',e); }
+
+    // Poll every 3 seconds for changes from any other device
+    setInterval(async()=>{
+      try{
+        const r=await fetch(URL+'/gps_shared?select=key,value,updated_at&order=updated_at.desc',{headers:H});
+        if(!r.ok) return;
+        const rows=await r.json();
+        if(!Array.isArray(rows)) return;
+        rows.forEach(row=>{
+          if(!row.key||row.value==null) return;
+          const prev=initialTimestamps[row.key];
+          // Always update timestamp reference
+          initialTimestamps[row.key]=row.updated_at;
+          // Skip if this device wrote this exact timestamp (our own write coming back)
+          if(_myWrites[row.key]===row.updated_at){
+            console.log('Skipping own write for:',row.key);
+            delete _myWrites[row.key];
+            return;
+          }
+          // If we have seen this key before and timestamp changed, apply update
+          if(prev && prev!==row.updated_at){
+            console.log('Live update received:',row.key,'was:',prev,'now:',row.updated_at);
+            window.applyRemoteUpdate(row.key,row.value,true);
+          }
+        });
+      }catch(e){ console.warn('Poll error',e); }
+    },3000);
+  }
+
+  // ── Admin: issue a one-time payment approval code ──
+  async function issuePayCode(email){
+    const code = 'GPS'+Math.random().toString(36).slice(2,6).toUpperCase()+Math.floor(Math.random()*900+100);
+    try{
+      await fetch(URL+'/gps_shared', {
+        method:'POST',
+        headers:{...H,'Prefer':'resolution=merge-duplicates'},
+        body:JSON.stringify({key:'paycode_'+email.replace(/[^a-z0-9]/gi,'_'), value:{code,email,ts:Date.now()}, updated_at:new Date().toISOString()})
+      });
+      return code;
+    }catch(e){ console.error('issuePayCode failed',e); return null; }
+  }
+
+  // ── Verify a payment code for an email ──
+  async function loadPayCode(email, enteredCode){
+    try{
+      const r=await fetch(URL+'/gps_shared?key=eq.paycode_'+email.replace(/[^a-z0-9]/gi,'_')+'&select=value',{headers:H});
+      const rows=await r.json();
+      if(!rows||!rows.length) return false;
+      const {code}=rows[0].value||{};
+      // Code is permanently tied to this email — never expire it
+      return code && code===enteredCode;
+    }catch(e){ return false; }
+  }
+
+  // ── Consume (invalidate) a payment code after use ──
+  async function consumePayCode(email){
+    try{
+      const key='paycode_'+email.replace(/[^a-z0-9]/gi,'_');
+      const r=await fetch(URL+'/gps_shared?key=eq.'+key+'&select=value',{headers:H});
+      const rows=await r.json();
+      if(!rows||!rows.length) return;
+      const val={...rows[0].value, used:true};
+      await fetch(URL+'/gps_shared',{method:'POST',headers:{...H,'Prefer':'resolution=merge-duplicates'},body:JSON.stringify({key,value:val,updated_at:new Date().toISOString()})});
+    }catch(e){}
+  }
+
+  window.FB={setKey,bootstrap,saveUserSquad,loadUserSquad,saveUserAccount,loadUserAccount,updateSessionToken,issuePayCode,loadPayCode,consumePayCode};
+  console.log('Supabase module loaded OK');
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f5e37646e72358b',t:'MTc3NzgwMDMwNQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"7f7b0fd8732c4326aae4b9d58d5c514a","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<!-- PWA Service Worker -->
+<script>
+if('serviceWorker' in navigator){
+  // Inline service worker as blob URL
+  const swCode = `
+    const CACHE = 'gps-fantasy-v1';
+    const ASSETS = ['/'];
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+      self.skipWaiting();
+    });
+    self.addEventListener('activate', e => {
+      e.waitUntil(clients.claim());
+    });
+    self.addEventListener('fetch', e => {
+      if(e.request.method !== 'GET') return;
+      e.respondWith(
+        fetch(e.request).catch(() => caches.match(e.request))
+      );
+    });
+  `;
+  const blob = new Blob([swCode], {type:'application/javascript'});
+  const swURL = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swURL).catch(()=>{});
+}
+</script>
+</body>
+</html>
